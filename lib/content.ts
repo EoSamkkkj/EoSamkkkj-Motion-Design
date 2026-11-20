@@ -1,7 +1,7 @@
 import "server-only";
 import { del, list, put } from "@vercel/blob";
 import { revalidateTag, unstable_cache } from "next/cache";
-import { defaultContent, expressPlan, expressVideos } from "./content-defaults";
+import { defaultContent } from "./content-defaults";
 import type {
   FaqItem,
   PortfolioLevel,
@@ -41,9 +41,9 @@ const V1_RENAMES: Record<string, Record<string, [string, string]>> = {
 };
 
 /**
- * Conteúdo salvo pelo painel antes da versão 2 (sem o Motion Express):
- * acrescenta o pacote e seus vídeos e renomeia os pacotes antigos — só os
- * campos que ainda estão com o texto original, para não desfazer edições.
+ * Conteúdo salvo pelo painel antes da versão 2: renomeia os pacotes
+ * antigos — só os campos que ainda estão com o texto original, para não
+ * desfazer edições.
  */
 function upgradeFromV1(r: Record<string, unknown>): Record<string, unknown> {
   if (typeof r.version === "number" && r.version >= 2) return r;
@@ -64,15 +64,7 @@ function upgradeFromV1(r: Record<string, unknown>): Record<string, unknown> {
     return next;
   });
 
-  return {
-    ...r,
-    version: 2,
-    levels: levels.some((l) => l?.id === "express")
-      ? levels
-      : [{ id: "express", label: "Express" }, ...levels],
-    videos: [...videos, ...expressVideos.filter((x) => !videos.some((v) => v?.id === x.id))],
-    plans: plans.some((p) => p?.id === "express") ? plans : [expressPlan, ...plans],
-  };
+  return { ...r, version: 2, levels, videos, plans };
 }
 
 /** Versão 3: o filtro "Básico" do portfólio passa a se chamar "Essencial", como o pacote. */
@@ -86,9 +78,22 @@ function upgradeFromV2(r: Record<string, unknown>): Record<string, unknown> {
   };
 }
 
+/** Versão 4: o pacote Motion Express sai do site (pacote, filtro e vídeos). */
+function upgradeFromV3(r: Record<string, unknown>): Record<string, unknown> {
+  if (typeof r.version === "number" && r.version >= 4) return r;
+  const arr = (v: unknown) => (Array.isArray(v) ? (v as Record<string, unknown>[]) : []);
+  return {
+    ...r,
+    version: 4,
+    levels: arr(r.levels).filter((l) => l?.id !== "express"),
+    videos: arr(r.videos).filter((v) => v?.level !== "express"),
+    plans: arr(r.plans).filter((p) => p?.id !== "express"),
+  };
+}
+
 /** Garante o formato esperado e descarta qualquer campo estranho. */
 export function normalizeContent(raw: unknown): SiteContent {
-  const r = upgradeFromV2(upgradeFromV1((raw ?? {}) as Record<string, unknown>));
+  const r = upgradeFromV3(upgradeFromV2(upgradeFromV1((raw ?? {}) as Record<string, unknown>)));
   const arr = (v: unknown) => (Array.isArray(v) ? v : []);
 
   const levels: PortfolioLevel[] = arr(r.levels)
@@ -131,7 +136,7 @@ export function normalizeContent(raw: unknown): SiteContent {
     .filter((f) => f.question && f.answer);
 
   return {
-    version: 3,
+    version: 4,
     levels: levels.length ? levels : defaultContent.levels,
     videos,
     plans,

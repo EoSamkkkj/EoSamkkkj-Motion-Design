@@ -25,12 +25,15 @@ export function createWhatsAppLinkDefault(message: string): string {
 
 export const whatsappMessages = {
   geral:
-    "Olá, Sam! Vi seu portfólio e gostaria de conversar sobre um projeto de Motion Design.",
+    "Olá, Sam! Vi seu portfólio e gostaria de conversar sobre um projeto.",
+  arte: (tema: string) => `Olá, Sam! Vi seu portfólio e quero uma arte como essa: ${tema}.`,
+  video: (tipo: string, tema: string) =>
+    `Olá, Sam! Vi seu portfólio e quero um vídeo como esse: ${tema} (${tipo}).`,
 };
 
 export interface CustomProjectRequest {
   duracao: string;
-  nivel: string;
+  tipo: string;
   narracao: string;
   efeitos: string;
   quantidade: number | string;
@@ -39,13 +42,19 @@ export interface CustomProjectRequest {
 
 export function buildCustomProjectMessage(req: CustomProjectRequest): string {
   const descricao = req.descricao.trim() || "(não informado)";
+  const linhas = [
+    ["O que preciso", req.tipo],
+    ["Duração", req.duracao],
+    ["Narração", req.narracao],
+    ["Efeitos sonoros", req.efeitos],
+  ]
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join("\n");
   return `Olá, Sam! Vi seu portfólio e gostaria de solicitar um orçamento personalizado.
 
-Duração: ${req.duracao}
-Nível de Motion: ${req.nivel}
-Narração: ${req.narracao}
-Efeitos sonoros: ${req.efeitos}
-Quantidade: ${req.quantidade} vídeo(s)
+${linhas}
+Quantidade: ${req.quantidade}
 
 Sobre o projeto:
 ${descricao}

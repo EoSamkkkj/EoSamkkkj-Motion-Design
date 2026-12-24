@@ -76,7 +76,7 @@ export default function Header() {
         animate={veilControls}
         style={{ originY: 0 }}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[95] bg-green will-change-transform"
+        className="pointer-events-none fixed inset-0 z-[95] bg-brand will-change-transform"
       />
 
       <header
@@ -125,7 +125,7 @@ export default function Header() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-green"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-brand"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -213,7 +213,7 @@ export default function Header() {
                       onClick={(e) => goToSection(id, e)}
                       className={cn(
                         "font-display text-4xl font-semibold tracking-tight transition-colors sm:text-5xl",
-                        isActive ? "text-green-dark" : "text-ink"
+                        isActive ? "text-brand-dark" : "text-ink"
                       )}
                     >
                       {item.label}

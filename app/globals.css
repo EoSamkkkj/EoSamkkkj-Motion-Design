@@ -14,7 +14,7 @@
 }
 
 * {
-  scrollbar-color: #00a651 #f0fdf4;
+  scrollbar-color: #2F7BF5 #F3F8FF;
 }
 
 html {
@@ -42,20 +42,20 @@ body {
 
 body {
   background-color: #ffffff;
-  color: #0f1412;
+  color: #1F2430;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: #00a651;
+  background-color: #2F7BF5;
   color: #ffffff;
 }
 
 /* Foco visível e consistente para navegação por teclado */
 :focus-visible {
-  outline: 2px solid #00a651;
+  outline: 2px solid #2F7BF5;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -85,8 +85,8 @@ body {
 /* Padrão de grid sutil usado no hero e em fundos técnicos */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 20, 18, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 20, 18, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(31, 36, 48, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 36, 48, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -105,7 +105,7 @@ body {
 }
 
 .glass-dark {
-  background: rgba(15, 20, 18, 0.4);
+  background: rgba(31, 36, 48, 0.4);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -134,11 +134,11 @@ body {
 .shine {
   background-image: linear-gradient(
     100deg,
-    #007a3e 0%,
-    #00a651 35%,
-    #6fe3a0 50%,
-    #00a651 65%,
-    #007a3e 100%
+    #1B5FD0 0%,
+    #2F7BF5 35%,
+    #7DC0FF 50%,
+    #2F7BF5 65%,
+    #1B5FD0 100%
   );
   background-size: 220% auto;
   -webkit-background-clip: text;
@@ -202,7 +202,7 @@ body {
   width: 70px;
   height: 70px;
   margin: -35px 0 0 -35px;
-  border: 2px solid #00a651;
+  border: 2px solid #2F7BF5;
   border-radius: 9999px;
   pointer-events: none;
   animation: kf-ring 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -240,7 +240,7 @@ body {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(111, 227, 160, 0.22), transparent 45%);
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(125, 192, 255, 0.22), transparent 45%);
   opacity: 0;
   transition: opacity 0.3s;
   mix-blend-mode: screen;
@@ -293,7 +293,7 @@ body {
   inset: -2px;
   z-index: -1;
   border-radius: inherit;
-  background: conic-gradient(from var(--angle, 0deg), #00a651, transparent 30%, transparent 70%, #6fe3a0);
+  background: conic-gradient(from var(--angle, 0deg), #2F7BF5, transparent 30%, transparent 70%, #7DC0FF);
   animation: spin-angle 5s linear infinite;
 }
 
@@ -303,7 +303,7 @@ body {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: #0f1412;
+  background: #1F2430;
 }
 
 @property --angle {
@@ -320,7 +320,7 @@ body {
 
 /* Fundos que nunca param */
 .bg-dots-move {
-  background-image: radial-gradient(rgba(0, 166, 81, 0.22) 1.4px, transparent 1.6px);
+  background-image: radial-gradient(rgba(47, 123, 245, 0.22) 1.4px, transparent 1.6px);
   background-size: 28px 28px;
   animation: dots-move 22s linear infinite;
   mask-image: radial-gradient(ellipse at 50% 40%, black 25%, transparent 75%);
@@ -346,9 +346,9 @@ body {
   position: absolute;
   inset: -30%;
   background:
-    radial-gradient(closest-side at 30% 35%, rgba(0, 166, 81, 0.45), transparent),
-    radial-gradient(closest-side at 70% 60%, rgba(111, 227, 160, 0.3), transparent),
-    radial-gradient(closest-side at 45% 85%, rgba(0, 95, 49, 0.5), transparent);
+    radial-gradient(closest-side at 30% 35%, rgba(47, 123, 245, 0.45), transparent),
+    radial-gradient(closest-side at 70% 60%, rgba(125, 192, 255, 0.3), transparent),
+    radial-gradient(closest-side at 45% 85%, rgba(18, 63, 143, 0.5), transparent);
   filter: blur(40px);
   animation: spin 34s linear infinite;
 }
@@ -429,7 +429,7 @@ body {
 @keyframes kf-flash {
   0%,
   4% {
-    box-shadow: 0 0 0 4px rgba(0, 166, 81, 0.35), 0 0 14px #00a651;
+    box-shadow: 0 0 0 4px rgba(47, 123, 245, 0.35), 0 0 14px #2F7BF5;
     filter: brightness(1.4);
   }
   10%,
@@ -445,7 +445,7 @@ body {
   position: absolute;
   inset: -2px;
   border-radius: 9999px;
-  border: 2px solid #00a651;
+  border: 2px solid #2F7BF5;
   animation: step-ring 3s ease-out infinite;
   animation-delay: var(--dl, 0s);
 }

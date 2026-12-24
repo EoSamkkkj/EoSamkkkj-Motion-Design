@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { animate } from "motion/react";
 import {
   durationOptions,
-  motionLevelOptions,
+  projectTypeOptions,
   narrationOptions,
   sfxOptions,
 } from "@/data/prices";
@@ -53,8 +53,8 @@ function PillGroup({
               className={cn(
                 "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
                 active
-                  ? "border-green bg-green text-white"
-                  : "border-ink/12 text-graphite hover:border-green/60 hover:text-ink"
+                  ? "border-brand bg-brand text-white"
+                  : "border-ink/12 text-graphite hover:border-brand/60 hover:text-ink"
               )}
             >
               {opt}
@@ -68,22 +68,24 @@ function PillGroup({
 
 export default function CustomProjectBuilder() {
   const [duracao, setDuracao] = useState("");
-  const [nivel, setNivel] = useState("");
+  const [tipo, setTipo] = useState("");
   const [narracao, setNarracao] = useState("");
   const [efeitos, setEfeitos] = useState("");
   const [quantidade, setQuantidade] = useState(1);
   const [descricao, setDescricao] = useState("");
 
-  const isComplete = duracao && nivel && narracao && efeitos;
+  // arte não tem duração, narração nem som
+  const isArt = tipo === "Artes";
+  const isComplete = tipo && (isArt || (duracao && narracao && efeitos));
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!isComplete) return;
     const message = buildCustomProjectMessage({
-      duracao,
-      nivel,
-      narracao,
-      efeitos,
+      tipo,
+      duracao: isArt ? "" : duracao,
+      narracao: isArt ? "" : narracao,
+      efeitos: isArt ? "" : efeitos,
       quantidade,
       descricao,
     });
@@ -95,15 +97,19 @@ export default function CustomProjectBuilder() {
       onSubmit={handleSubmit}
       className="flex flex-col gap-9 rounded-3xl border border-ink/10 bg-white p-7 sm:p-10"
     >
-      <PillGroup label="Duração" options={durationOptions} value={duracao} onChange={setDuracao} />
-      <PillGroup label="Nível de Motion" options={motionLevelOptions} value={nivel} onChange={setNivel} />
-      <PillGroup label="Narração" options={narrationOptions} value={narracao} onChange={setNarracao} />
-      <PillGroup label="Efeitos sonoros" options={sfxOptions} value={efeitos} onChange={setEfeitos} />
+      <PillGroup label="O que você precisa" options={projectTypeOptions} value={tipo} onChange={setTipo} />
+      {!isArt && (
+        <>
+          <PillGroup label="Duração" options={durationOptions} value={duracao} onChange={setDuracao} />
+          <PillGroup label="Narração" options={narrationOptions} value={narracao} onChange={setNarracao} />
+          <PillGroup label="Efeitos sonoros" options={sfxOptions} value={efeitos} onChange={setEfeitos} />
+        </>
+      )}
 
       <div className="grid gap-8 sm:grid-cols-[160px_1fr]">
         <div>
           <label htmlFor="quantidade" className="mb-3 block font-mono text-xs uppercase tracking-widest text-steel">
-            Quantidade de vídeos
+            {isArt ? "Quantidade de artes" : "Quantidade de vídeos"}
           </label>
           <input
             id="quantidade"
@@ -111,7 +117,7 @@ export default function CustomProjectBuilder() {
             min={1}
             value={quantidade}
             onChange={(e) => setQuantidade(Math.max(1, Number(e.target.value) || 1))}
-            className="w-full rounded-xl border border-ink/12 px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-green"
+            className="w-full rounded-xl border border-ink/12 px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand"
           />
         </div>
         <div>
@@ -124,7 +130,7 @@ export default function CustomProjectBuilder() {
             value={descricao}
             onChange={(e) => setDescricao(e.target.value)}
             placeholder="Conte um pouco sobre sua ideia..."
-            className="w-full resize-none rounded-xl border border-ink/12 px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-green"
+            className="w-full resize-none rounded-xl border border-ink/12 px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-brand"
           />
         </div>
       </div>
@@ -138,11 +144,11 @@ export default function CustomProjectBuilder() {
             className={cn(
               "inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide transition-colors",
               isComplete
-                ? "bg-green text-white shadow-glow hover:bg-green-dark"
+                ? "bg-brand text-white shadow-glow hover:bg-brand-dark"
                 : "cursor-not-allowed bg-ink/10 text-steel"
             )}
           >
-            Solicitar orçamento
+            Enviar no WhatsApp
             <ArrowRight size={16} />
           </button>
         </MagneticButton>

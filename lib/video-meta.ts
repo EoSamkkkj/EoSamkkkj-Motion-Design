@@ -1,6 +1,6 @@
 import "server-only";
 import type { PortfolioVideo, VideoMeta } from "./content-types";
-import { parseVideo } from "./video";
+import { parseVideo, videoThumbnail } from "./video";
 
 // Busca no Vimeo/YouTube (oEmbed) a capa, o formato e a duração de cada
 // vídeo do portfólio — assim o card já nasce com a capa certa e no mesmo
@@ -17,6 +17,7 @@ function formatDuration(seconds: number) {
 
 async function fetchMeta(url: string): Promise<VideoMeta | undefined> {
   const src = parseVideo(url);
+  if (src.kind === "hls") return { thumbnail: videoThumbnail(src) ?? undefined, ratio: 9 / 16 };
   const endpoint =
     src.kind === "vimeo"
       ? `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(`https://vimeo.com/${src.id}`)}&width=720`

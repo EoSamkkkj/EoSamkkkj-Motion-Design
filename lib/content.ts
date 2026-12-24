@@ -1,7 +1,7 @@
 import "server-only";
 import { del, list, put } from "@vercel/blob";
 import { revalidateTag, unstable_cache } from "next/cache";
-import { defaultContent } from "./content-defaults";
+import { defaultContent, iaVideos, siteFaq, siteLevels } from "./content-defaults";
 import type {
   FaqItem,
   PortfolioLevel,
@@ -91,9 +91,40 @@ function upgradeFromV3(r: Record<string, unknown>): Record<string, unknown> {
   };
 }
 
+/**
+ * Versão 5: site único (Sam + Nozyx), sem preços. As seções viram "Motion
+ * profissional" e "Vídeos com IA", entram os vídeos da Nozyx e o FAQ deixa de
+ * falar em pacotes. Seções que o Sam criou no painel continuam.
+ */
+function upgradeFromV4(r: Record<string, unknown>): Record<string, unknown> {
+  if (typeof r.version === "number" && r.version >= 5) return r;
+  const arr = (v: unknown) => (Array.isArray(v) ? (v as Record<string, unknown>[]) : []);
+  const old = new Set(["basico", "intermediario", "exclusivo"]);
+  const order = ["exclusivo", "intermediario", "basico"];
+  const rank = (v: Record<string, unknown>) => {
+    const i = order.indexOf(String(v?.level));
+    return i < 0 ? order.length : i;
+  };
+  return {
+    ...r,
+    version: 5,
+    levels: [...siteLevels, ...arr(r.levels).filter((l) => !old.has(String(l?.id)))],
+    videos: [
+      ...[...arr(r.videos)]
+        .sort((a, b) => rank(a) - rank(b))
+        .map((v) => (old.has(String(v?.level)) ? { ...v, level: "profissional" } : v)),
+      ...iaVideos,
+    ],
+    plans: arr(r.plans).map((p) =>
+      old.has(String(p?.examplesLevel)) ? { ...p, examplesLevel: "profissional" } : p
+    ),
+    faq: siteFaq,
+  };
+}
+
 /** Garante o formato esperado e descarta qualquer campo estranho. */
 export function normalizeContent(raw: unknown): SiteContent {
-  const r = upgradeFromV3(upgradeFromV2(upgradeFromV1((raw ?? {}) as Record<string, unknown>)));
+  const r = upgradeFromV4(upgradeFromV3(upgradeFromV2(upgradeFromV1((raw ?? {}) as Record<string, unknown>))));
   const arr = (v: unknown) => (Array.isArray(v) ? v : []);
 
   const levels: PortfolioLevel[] = arr(r.levels)
@@ -136,7 +167,7 @@ export function normalizeContent(raw: unknown): SiteContent {
     .filter((f) => f.question && f.answer);
 
   return {
-    version: 4,
+    version: 5,
     levels: levels.length ? levels : defaultContent.levels,
     videos,
     plans,
@@ -169,7 +200,7 @@ export async function getContentFresh(): Promise<SiteContent> {
 
 /** Versão em cache para o site público; renovada a cada publicação. */
 // a versão na chave faz um deploy com formato novo não reaproveitar o cache antigo
-export const getContent = unstable_cache(getContentFresh, [TAG, "v3"], { tags: [TAG] });
+export const getContent = unstable_cache(getContentFresh, [TAG, "v5"], { tags: [TAG] });
 
 export async function saveContent(content: SiteContent): Promise<SiteContent> {
   if (!storageEnabled()) {

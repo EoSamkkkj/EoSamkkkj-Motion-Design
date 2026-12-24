@@ -1,6 +1,5 @@
 // Opções do configurador "Monte seu projeto".
-// Pacotes de preço e perguntas frequentes agora são editados pelo painel
-// (/admin) — o conteúdo inicial deles está em lib/content-defaults.ts.
+// As perguntas frequentes são editadas pelo painel (/admin).
 
 export const durationOptions = [
   "Até 15 segundos",
@@ -10,17 +9,16 @@ export const durationOptions = [
   "Mais de 1 minuto",
 ];
 
-export const motionLevelOptions = [
-  "Básico",
-  "Intermediário",
-  "Avançado",
+export const projectTypeOptions = [
+  "Motion profissional",
+  "Vídeo com IA",
+  "Artes",
   "Ainda não sei",
 ];
 
 export const narrationOptions = [
   "Não preciso",
-  "IA Essencial",
-  "IA Profissional",
+  "Quero com narração",
   "Quero conversar sobre isso",
 ];
 

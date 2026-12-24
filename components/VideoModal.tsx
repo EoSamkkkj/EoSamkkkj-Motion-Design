@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { parseVideo, videoPlayerEmbed } from "@/lib/video";
 import type { PortfolioVideo } from "@/lib/content-types";
+import HlsVideo from "./HlsVideo";
 import { DEFAULT_RATIO } from "./VideoCard";
 
 interface VideoModalProps {
@@ -85,7 +86,7 @@ export default function VideoModal({
             className="relative flex flex-col"
             style={{
               // ocupa o máximo da tela mantendo o formato do vídeo: sem bordas pretas
-              width: `min(calc((100dvh - ${footer ? 12 : 9}rem) * ${ratio}), calc(100vw - 2rem), 64rem)`,
+              width: `min(calc((100dvh - ${footer ? 13 : 9}rem) * ${ratio}), calc(100vw - 2rem), 64rem)`,
             }}
           >
             <div className="mb-3 flex items-center justify-between gap-3 text-white/80">
@@ -104,7 +105,7 @@ export default function VideoModal({
                 data-cursor="Fechar"
                 whileHover={{ rotate: 90, scale: 1.1 }}
                 whileTap={{ scale: 0.85 }}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-green hover:text-green"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-brand hover:text-brand"
               >
                 <X size={18} />
               </motion.button>
@@ -128,6 +129,8 @@ export default function VideoModal({
                     allowFullScreen
                     className="h-full w-full"
                   />
+                ) : src.kind === "hls" ? (
+                  <HlsVideo url={src.url} controls autoPlay className="h-full w-full bg-black object-cover" />
                 ) : src.kind === "file" ? (
                   <video src={src.url} controls autoPlay playsInline className="h-full w-full bg-black object-cover" />
                 ) : null}
@@ -135,13 +138,13 @@ export default function VideoModal({
             </AnimatePresence>
 
             {footer && (
-              <p className="mt-4 text-balance text-center text-sm leading-relaxed text-white/80">{footer}</p>
+              <div className="mt-4 text-balance text-center text-sm leading-relaxed text-white/80">{footer}</div>
             )}
 
             {many && (
               <>
                 {/* setas ao lado do vídeo no PC, embaixo no celular */}
-                <div className="mt-4 flex justify-center gap-3 sm:hidden">
+                <div className="pointer-events-none absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between sm:hidden">
                   <NavButton dir="prev" onClick={onPrev} />
                   <NavButton dir="next" onClick={onNext} />
                 </div>
@@ -168,7 +171,7 @@ function NavButton({ dir, onClick }: { dir: "prev" | "next"; onClick?: () => voi
       data-cursor={dir === "prev" ? "Anterior" : "Próximo"}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.88 }}
-      className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white backdrop-blur-md transition-colors hover:border-green hover:bg-green"
+      className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white backdrop-blur-md transition-colors hover:border-brand hover:bg-brand"
     >
       <Icon size={22} />
     </motion.button>

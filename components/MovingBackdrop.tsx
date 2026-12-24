@@ -33,7 +33,7 @@ export default function MovingBackdrop({
           {STARS.map((s, i) => (
             <span
               key={i}
-              className={cn("twinkle absolute rounded-[1px]", s.big ? "h-2 w-2 bg-green" : "h-1 w-1 bg-white")}
+              className={cn("twinkle absolute rounded-[1px]", s.big ? "h-2 w-2 bg-brand" : "h-1 w-1 bg-white")}
               style={{ left: `${s.left}%`, top: `${s.top}%`, ["--t" as string]: `${s.t}s`, ["--dl" as string]: `${s.dl}s` }}
             />
           ))}

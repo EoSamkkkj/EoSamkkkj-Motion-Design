@@ -11,17 +11,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        green: {
-          DEFAULT: "#00A651",
-          dark: "#007A3E",
-          deep: "#005F31",
-          light: "#D1F0D7",
-          mist: "#F0FDF4",
+        brand: {
+          DEFAULT: "#2F7BF5",
+          dark: "#1B5FD0",
+          deep: "#123F8F",
+          light: "#DDEEFF",
+          mist: "#F3F8FF",
         },
-        ink: "#0F1412",
-        graphite: "#303633",
+        ink: "#1F2430",
+        graphite: "#3A4152",
         steel: "#6B7280",
-        cloud: "#F4F6F5",
+        cloud: "#F4F7FB",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
@@ -29,8 +29,8 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(15, 20, 18, 0.04), 0 8px 24px -8px rgba(15, 20, 18, 0.08)",
-        glow: "0 0 0 1px rgba(0, 166, 81, 0.15), 0 12px 40px -12px rgba(0, 166, 81, 0.35)",
+        soft: "0 1px 2px rgba(31, 36, 48, 0.04), 0 8px 24px -8px rgba(31, 36, 48, 0.08)",
+        glow: "0 0 0 1px rgba(47, 123, 245, 0.15), 0 12px 40px -12px rgba(47, 123, 245, 0.35)",
       },
       maxWidth: {
         content: "1280px",

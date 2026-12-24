@@ -19,14 +19,14 @@ export default function ProcessTimeline() {
       <div className="pointer-events-none absolute left-0 right-0 top-6 hidden h-px bg-ink/10 lg:block" />
       <motion.div
         style={{ scaleX: progress }}
-        className="pointer-events-none absolute left-0 right-0 top-6 hidden h-px origin-left bg-green lg:block"
+        className="pointer-events-none absolute left-0 right-0 top-6 hidden h-px origin-left bg-brand lg:block"
       />
 
       {/* linha vertical — mobile/tablet */}
       <div className="pointer-events-none absolute bottom-0 left-6 top-0 w-px bg-ink/10 lg:hidden" />
       <motion.div
         style={{ scaleY: progress }}
-        className="pointer-events-none absolute bottom-0 left-6 top-0 w-px origin-top bg-green lg:hidden"
+        className="pointer-events-none absolute bottom-0 left-6 top-0 w-px origin-top bg-brand lg:hidden"
       />
 
       <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-6">

@@ -49,7 +49,7 @@ export default function FloatingShape() {
       {/* glow verde suave atrás do painel */}
       <motion.div
         style={{ x: px.output, y: py.output }}
-        className="absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green/25 blur-[70px]"
+        className="absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/25 blur-[70px]"
       />
 
       {/* cubo pequeno, plano de profundidade distante */}
@@ -60,7 +60,7 @@ export default function FloatingShape() {
         }}
         className="glass absolute right-[6%] top-[10%] h-14 w-14 rotate-12 rounded-xl shadow-soft sm:h-16 sm:w-16"
       >
-        <div className="h-full w-full rounded-xl bg-gradient-to-br from-green/70 to-green-dark/40" />
+        <div className="h-full w-full rounded-xl bg-gradient-to-br from-brand/70 to-brand-dark/40" />
       </motion.div>
 
       {/* cubo pequeno, segundo plano */}
@@ -71,7 +71,7 @@ export default function FloatingShape() {
         }}
         className="glass absolute bottom-[14%] left-[4%] h-10 w-10 -rotate-6 rounded-lg shadow-soft"
       >
-        <div className="h-full w-full rounded-lg bg-gradient-to-br from-green-light to-white/40" />
+        <div className="h-full w-full rounded-lg bg-gradient-to-br from-brand-light to-white/40" />
       </motion.div>
 
       {/* painel de vidro central com a logo */}
@@ -85,7 +85,7 @@ export default function FloatingShape() {
         }}
         className="glass absolute left-1/2 top-1/2 flex h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2rem] p-[10%] shadow-glow"
       >
-        <div className="relative flex h-full w-full items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-green to-green-dark p-[16%] shadow-inner">
+        <div className="relative flex h-full w-full items-center justify-center rounded-[1.4rem] bg-gradient-to-br from-brand to-brand-dark p-[16%] shadow-inner">
           <div className="relative h-full w-full">
             <Image
               src="/logo/logo-white.png"
@@ -99,7 +99,7 @@ export default function FloatingShape() {
 
       {/* crosshair, ancorado ao canto */}
       <svg
-        className="absolute right-[2%] bottom-[8%] h-9 w-9 text-green-dark/70"
+        className="absolute right-[2%] bottom-[8%] h-9 w-9 text-brand-dark/70"
         viewBox="0 0 32 32"
         fill="none"
       >
@@ -113,7 +113,7 @@ export default function FloatingShape() {
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="mx-2 h-2.5 w-2.5 shrink-0 rotate-45 bg-green"
+            className="mx-2 h-2.5 w-2.5 shrink-0 rotate-45 bg-brand"
             style={{ opacity: i === 1 ? 1 : 0.35 }}
           />
         ))}

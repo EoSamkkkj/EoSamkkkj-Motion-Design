@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import type { PortfolioLevel, PortfolioVideo } from "@/lib/content-types";
 import { cn } from "@/lib/utils";
 import VideoCard from "./VideoCard";
+import VideoCta from "./VideoCta";
 import VideoModal from "./VideoModal";
 
 interface ReelStripProps {
@@ -74,6 +75,7 @@ export default function ReelStrip({ items, levels }: ReelStripProps) {
         onPrev={prev}
         onNext={next}
         onClose={close}
+        footer={selected && <VideoCta tipo={labelOf(selected.level)} tema={selected.category} />}
       />
     </>
   );

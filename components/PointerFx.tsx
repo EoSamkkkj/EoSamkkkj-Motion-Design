@@ -7,7 +7,7 @@ import { useEffect } from "react";
 // Tudo em DOM puro com animações CSS (classes .kf e .kf-ring no
 // globals.css), com limite de elementos vivos para não pesar.
 
-const COLORS = ["#00A651", "#6FE3A0", "#007A3E", "#D1F0D7"];
+const COLORS = ["#2F7BF5", "#7DC0FF", "#1B5FD0", "#DDEEFF"];
 const MAX_ALIVE = 45;
 
 export default function PointerFx() {

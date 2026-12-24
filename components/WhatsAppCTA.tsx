@@ -12,11 +12,11 @@ interface WhatsAppCTAProps {
 
 const variantStyles: Record<NonNullable<WhatsAppCTAProps["variant"]>, string> = {
   solid:
-    "bg-green text-white shadow-glow hover:bg-green-dark",
+    "bg-brand text-white shadow-glow hover:bg-brand-dark",
   outline:
-    "border border-ink/15 text-ink hover:border-green hover:text-green-dark",
+    "border border-ink/15 text-ink hover:border-brand hover:text-brand-dark",
   "ghost-light":
-    "border border-white/25 text-white hover:border-green hover:bg-white/5",
+    "border border-white/25 text-white hover:border-brand hover:bg-white/5",
 };
 
 export default function WhatsAppCTA({

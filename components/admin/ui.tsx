@@ -70,7 +70,7 @@ export function Field({ label, hint, children, className }: {
 }
 
 export const inputClass =
-  "w-full rounded-xl border border-ink/10 bg-cloud/60 px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-steel/60 focus:border-green focus:bg-white focus:ring-4 focus:ring-green/10";
+  "w-full rounded-xl border border-ink/10 bg-cloud/60 px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-steel/60 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/10";
 
 export function IconButton({ label, onClick, children, tone = "default", disabled }: {
   label: string;
@@ -91,8 +91,8 @@ export function IconButton({ label, onClick, children, tone = "default", disable
       className={cn(
         "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-30",
         tone === "danger" && "border-red-200 text-red-500 hover:bg-red-50",
-        tone === "active" && "border-green bg-green text-white",
-        tone === "default" && "border-ink/10 text-graphite hover:border-green hover:text-green-dark"
+        tone === "active" && "border-brand bg-brand text-white",
+        tone === "default" && "border-ink/10 text-graphite hover:border-brand hover:text-brand-dark"
       )}
     >
       {children}
@@ -118,8 +118,8 @@ export function Button({ children, onClick, variant = "dark", disabled, type = "
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
         variant === "dark" && "bg-ink text-white hover:bg-graphite",
-        variant === "green" && "bg-green text-white shadow-glow hover:bg-green-dark",
-        variant === "outline" && "border border-ink/15 text-ink hover:border-green hover:text-green-dark",
+        variant === "green" && "bg-brand text-white shadow-glow hover:bg-brand-dark",
+        variant === "outline" && "border border-ink/15 text-ink hover:border-brand hover:text-brand-dark",
         className
       )}
     >

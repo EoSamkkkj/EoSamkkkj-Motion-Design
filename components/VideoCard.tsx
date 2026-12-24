@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { parseVideo, videoPreviewEmbed, videoThumbnail } from "@/lib/video";
 import type { PortfolioVideo } from "@/lib/content-types";
 import { cn } from "@/lib/utils";
+import HlsVideo from "./HlsVideo";
 import Tilt from "./Tilt";
 
 interface VideoCardProps {
@@ -59,6 +60,7 @@ export default function VideoCard({
     };
     window.addEventListener("message", onMessage);
     // garantia para players que não avisam (YouTube)
+    if (src.kind === "hls") return () => window.removeEventListener("message", onMessage);
     const fallback = window.setTimeout(() => setPreviewReady(true), src.kind === "vimeo" ? 4000 : 1500);
     return () => {
       window.removeEventListener("message", onMessage);
@@ -98,6 +100,15 @@ export default function VideoCard({
             ref={frameRef}
             onLoad={listenToPlayer}
             className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03]"
+          />
+        ) : src.kind === "hls" ? (
+          <HlsVideo
+            url={src.url}
+            autoPlay
+            muted
+            loop
+            onPlaying={() => setPreviewReady(true)}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
         ) : src.kind === "file" ? (
           <video
@@ -151,7 +162,7 @@ export default function VideoCard({
       <span
         className={cn(
           "absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-md transition-all duration-500 ease-premium sm:h-14 sm:w-14",
-          "group-hover:scale-110 group-hover:border-green group-hover:bg-green",
+          "group-hover:scale-110 group-hover:border-brand group-hover:bg-brand",
           isActive && previewReady && "scale-75 opacity-0"
         )}
       >

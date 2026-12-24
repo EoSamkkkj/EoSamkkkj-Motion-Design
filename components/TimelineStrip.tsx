@@ -7,9 +7,9 @@ import { motion, useAnimate } from "motion/react";
 // playhead que corre sem parar. Tocar num keyframe faz ele girar.
 
 const LAYERS = [
-  { name: "Logo", color: "bg-green", keys: [6, 22, 48, 71] },
-  { name: "Texto", color: "bg-green-dark", keys: [14, 36, 58, 88] },
-  { name: "Forma", color: "bg-[#6FE3A0]", keys: [4, 30, 64, 80] },
+  { name: "Logo", color: "bg-brand", keys: [6, 22, 48, 71] },
+  { name: "Texto", color: "bg-brand-dark", keys: [14, 36, 58, 88] },
+  { name: "Forma", color: "bg-[#7DC0FF]", keys: [4, 30, 64, 80] },
 ];
 
 const DURATION = 8; // segundos para o playhead atravessar
@@ -56,7 +56,7 @@ export default function TimelineStrip() {
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> Comp 1 · 30 fps
           </span>
-          <span ref={timecode} className="tabular-nums text-green-dark">00:00:00:00</span>
+          <span ref={timecode} className="tabular-nums text-brand-dark">00:00:00:00</span>
         </div>
         <div className="relative">
           {LAYERS.map((layer) => (

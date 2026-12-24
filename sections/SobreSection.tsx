@@ -60,6 +60,14 @@ export default function SobreSection() {
               sejam bonitos, mas que comuniquem bem e mantenham a atenção de
               quem está assistindo.
             </RevealText>
+            <RevealText
+              as="p"
+              delay={0.2}
+              className="max-w-xl text-balance text-base leading-relaxed text-graphite sm:text-lg"
+            >
+              Também sou o criador da Nozyx, minha agência de vídeos com IA e
+              artes para redes sociais. Aqui você encontra os dois trabalhos.
+            </RevealText>
           </div>
 
           <RevealText delay={0.1} className="relative aspect-[4/5] w-full max-w-sm justify-self-center lg:justify-self-end">
@@ -71,7 +79,7 @@ export default function SobreSection() {
                 className="rounded-3xl object-cover"
               />
             ) : (
-              <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-green to-green-dark p-[14%] shadow-glow">
+              <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-[14%] shadow-glow">
                 <div className="bg-grid-light absolute inset-0 opacity-30 [mask-image:radial-gradient(closest-side,black,transparent)]" />
                 <div className="relative h-full w-full">
                   <Image
@@ -127,7 +135,7 @@ export default function SobreSection() {
                   {step}
                 </span>
                 {i < flow.length - 1 && (
-                  <ArrowRight size={16} className="text-green-dark/60" />
+                  <ArrowRight size={16} className="text-brand-dark/60" />
                 )}
               </span>
             ))}

@@ -35,7 +35,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink px-6">
       <div className="bg-grid-light absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-      <div className="admin-orb absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green/25 blur-3xl" />
+      <div className="admin-orb absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/25 blur-3xl" />
 
       <motion.form
         key={shake}
@@ -69,7 +69,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
                 autoFocus
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-white/5 py-3.5 pl-11 pr-4 text-white outline-none transition focus:border-green focus:bg-white/10"
+                className="w-full rounded-xl border border-white/15 bg-white/5 py-3.5 pl-11 pr-4 text-white outline-none transition focus:border-brand focus:bg-white/10"
               />
             </div>
             {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
@@ -78,7 +78,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
               disabled={loading || !password}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-green py-3.5 font-medium text-white shadow-glow transition-colors hover:bg-green-dark disabled:opacity-50"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3.5 font-medium text-white shadow-glow transition-colors hover:bg-brand-dark disabled:opacity-50"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}
               Entrar
@@ -88,7 +88,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
           <p className="text-sm leading-relaxed text-white/70">
             O painel ainda não tem senha. No Vercel, abra o projeto →{" "}
             <strong className="text-white">Settings → Environment Variables</strong> e crie a
-            variável <code className="rounded bg-white/10 px-1.5 py-0.5 text-green-light">ADMIN_PASSWORD</code>{" "}
+            variável <code className="rounded bg-white/10 px-1.5 py-0.5 text-brand-light">ADMIN_PASSWORD</code>{" "}
             com a senha que você quiser. Depois faça um novo deploy.
           </p>
         )}

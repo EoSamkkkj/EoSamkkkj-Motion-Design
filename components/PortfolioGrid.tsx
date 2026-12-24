@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
 import type { PortfolioLevel, PortfolioVideo } from "@/lib/content-types";
 import VideoCard from "./VideoCard";
+import VideoCta from "./VideoCta";
 import VideoModal from "./VideoModal";
 
 interface PortfolioGridProps {
@@ -29,13 +30,13 @@ export default function PortfolioGrid({ items, levels }: PortfolioGridProps) {
     return (
       <div className="rounded-2xl border border-dashed border-ink/15 px-8 py-16 text-center">
         <p className="text-graphite">
-          Ainda não há exemplos deste nível no portfólio.
+          Ainda não há exemplos deste tipo no portfólio.
         </p>
         <a
           href={createWhatsAppLinkDefault(whatsappMessages.geral)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block text-sm font-medium text-green-dark underline underline-offset-4"
+          className="mt-3 inline-block text-sm font-medium text-brand-dark underline underline-offset-4"
         >
           Fale comigo para ver mais opções
         </a>
@@ -66,6 +67,7 @@ export default function PortfolioGrid({ items, levels }: PortfolioGridProps) {
         onPrev={prev}
         onNext={next}
         onClose={close}
+        footer={selected && <VideoCta tipo={labelOf(selected.level)} tema={selected.category} />}
       />
     </>
   );

@@ -25,7 +25,7 @@ export default function ProcessStep({ number, title, description, delay = 0 }: P
         whileHover={{ scale: 1.12 }}
         data-cursor={title}
         aria-label={`Etapa ${number}: ${title}`}
-        className="step-dot relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-green bg-white font-mono text-sm font-medium text-green-dark transition-colors group-hover:bg-green group-hover:text-white"
+        className="step-dot relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-white font-mono text-sm font-medium text-brand-dark transition-colors group-hover:bg-brand group-hover:text-white"
         style={{ ["--dl" as string]: `${delay * 6}s` }}
       >
         {number}

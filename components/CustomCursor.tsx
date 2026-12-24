@@ -53,11 +53,11 @@ export default function CustomCursor() {
       aria-hidden="true"
     >
       <motion.div
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-green"
+        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-brand"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
       />
       <motion.div
-        className="fixed left-0 top-0 flex items-center justify-center rounded-full border border-green/50 bg-green/5 backdrop-blur-[1px]"
+        className="fixed left-0 top-0 flex items-center justify-center rounded-full border border-brand/50 bg-brand/5 backdrop-blur-[1px]"
         style={{
           x: ringX,
           y: ringY,
@@ -69,7 +69,7 @@ export default function CustomCursor() {
         transition={{ type: "spring", damping: 20, stiffness: 300 }}
       >
         {label && (
-          <span className="font-mono text-[10px] uppercase tracking-widest text-green-dark">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-brand-dark">
             {label}
           </span>
         )}

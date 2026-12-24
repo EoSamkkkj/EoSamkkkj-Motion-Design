@@ -12,18 +12,15 @@ import {
   Loader2,
   LogOut,
   Rocket,
-  Tag,
   Undo2,
 } from "lucide-react";
 import type { SiteContent } from "@/lib/content-types";
 import { cn } from "@/lib/utils";
 import PortfolioEditor from "./PortfolioEditor";
-import PricesEditor from "./PricesEditor";
 import FaqEditor from "./FaqEditor";
 
 const tabs = [
   { id: "portfolio", label: "Vídeos", icon: Film },
-  { id: "prices", label: "Preços", icon: Tag },
   { id: "faq", label: "Perguntas", icon: HelpCircle },
 ] as const;
 
@@ -99,7 +96,7 @@ export default function AdminApp({ initial, storageReady }: Props) {
             <a
               href="/"
               target="_blank"
-              className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm text-graphite hover:text-green-dark sm:flex"
+              className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm text-graphite hover:text-brand-dark sm:flex"
             >
               Ver site <ExternalLink size={14} />
             </a>
@@ -125,7 +122,7 @@ export default function AdminApp({ initial, storageReady }: Props) {
               whileTap={{ scale: dirty ? 0.95 : 1 }}
               className={cn(
                 "relative flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium text-white transition-colors",
-                dirty && storageReady ? "bg-green shadow-glow hover:bg-green-dark" : "bg-ink/30"
+                dirty && storageReady ? "bg-brand shadow-glow hover:bg-brand-dark" : "bg-ink/30"
               )}
             >
               {status === "saving" ? <Loader2 size={16} className="animate-spin" /> : <Rocket size={16} />}
@@ -156,7 +153,7 @@ export default function AdminApp({ initial, storageReady }: Props) {
               {tab === id && (
                 <motion.span layoutId="admin-tab" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
               )}
-              <Icon size={15} className={cn("relative z-10", tab === id ? "text-green-light" : "text-steel")} />
+              <Icon size={15} className={cn("relative z-10", tab === id ? "text-brand-light" : "text-steel")} />
               <span className={cn("relative z-10", tab === id ? "text-white" : "text-graphite")}>{label}</span>
             </button>
           ))}
@@ -184,7 +181,6 @@ export default function AdminApp({ initial, storageReady }: Props) {
             transition={{ duration: 0.22 }}
           >
             {tab === "portfolio" && <PortfolioEditor content={content} onChange={setContent} storageReady={storageReady} />}
-            {tab === "prices" && <PricesEditor content={content} onChange={setContent} />}
             {tab === "faq" && <FaqEditor content={content} onChange={setContent} />}
           </motion.div>
         </AnimatePresence>
@@ -200,7 +196,7 @@ export default function AdminApp({ initial, storageReady }: Props) {
               exit={{ opacity: 0, y: 20 }}
               className={cn(
                 "pointer-events-auto flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white shadow-2xl",
-                status === "done" ? "bg-green" : "bg-red-500"
+                status === "done" ? "bg-brand" : "bg-red-500"
               )}
             >
               {status === "done" ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}

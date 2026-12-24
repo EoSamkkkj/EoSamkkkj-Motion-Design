@@ -1,4 +1,4 @@
-import type { SiteContent } from "./content-types";
+import type { FaqItem, PortfolioLevel, PortfolioVideo, SiteContent } from "./content-types";
 
 // Conteúdo inicial do site. É usado enquanto nada foi publicado pelo
 // painel (ou se o armazenamento estiver indisponível). Depois da primeira
@@ -6,28 +6,69 @@ import type { SiteContent } from "./content-types";
 
 const vimeo = (id: string) => `https://vimeo.com/${id}`;
 
+/** Os dois tipos de trabalho do site: o motion do Sam e os vídeos com IA da Nozyx. */
+export const siteLevels: PortfolioLevel[] = [
+  { id: "profissional", label: "Motion profissional" },
+  { id: "ia", label: "Vídeos com IA" },
+];
+
+/** Vídeos da Nozyx, hospedados em public/v (streaming, sem MP4 para baixar). */
+export const iaVideos: PortfolioVideo[] = [
+  { id: "ia-internet-5g", level: "ia", category: "Internet 5G", videoUrl: "/v/internet-5g/index.m3u8", duration: "0:22", featured: true },
+  { id: "ia-autopecas-narrado", level: "ia", category: "Autopeças", videoUrl: "/v/autopecas-narrado/index.m3u8", duration: "0:27", featured: true },
+  { id: "ia-motion-9x16", level: "ia", category: "Casa e empresa", videoUrl: "/v/motion-9x16/index.m3u8", duration: "0:41", featured: true },
+  { id: "ia-pacote-internet", level: "ia", category: "Pacote de internet", videoUrl: "/v/pacote-internet/index.m3u8", duration: "0:30", featured: true },
+  { id: "ia-optica", level: "ia", category: "Óptica", videoUrl: "/v/optica/index.m3u8", duration: "0:41" },
+  { id: "ia-autopecas-tipografia", level: "ia", category: "Tipografia animada", videoUrl: "/v/autopecas-tipografia/index.m3u8", duration: "0:30" },
+  { id: "ia-central-cliente", level: "ia", category: "Central do cliente", videoUrl: "/v/central-cliente/index.m3u8", duration: "0:33" },
+  { id: "ia-internet-ilimitada", level: "ia", category: "Internet ilimitada", videoUrl: "/v/internet-ilimitada/index.m3u8", duration: "0:24" },
+  { id: "ia-chip-esim", level: "ia", category: "Chip eSIM", videoUrl: "/v/chip-esim/index.m3u8", duration: "0:22" },
+  { id: "ia-black-friday", level: "ia", category: "Black Friday", videoUrl: "/v/black-friday/index.m3u8", duration: "0:25" },
+  { id: "ia-autopecas-v3", level: "ia", category: "Autopeças", videoUrl: "/v/autopecas-v3/index.m3u8", duration: "0:30" },
+];
+
+export const siteFaq: FaqItem[] = [
+  {
+    question: "Qual a diferença entre motion profissional e vídeo com IA?",
+    answer:
+      "O motion profissional é animado cena por cena, sob medida para a sua marca. O vídeo com IA usa inteligência artificial em parte da produção. Me conte a sua ideia e eu indico o caminho certo.",
+  },
+  {
+    question: "Quanto custa um vídeo?",
+    answer:
+      "Depende da duração, do estilo e da quantidade. Me chame no WhatsApp com a sua ideia e eu te passo um orçamento.",
+  },
+  {
+    question: "Vocês também fazem artes?",
+    answer: "Sim. Posts e carrosséis para redes sociais, com a cara da sua marca.",
+  },
+  {
+    question: "Como começamos?",
+    answer:
+      "Envie sua ideia, roteiro ou referências pelo WhatsApp para que o projeto possa ser analisado.",
+  },
+];
+
 export const defaultContent: SiteContent = {
-  version: 4,
-  levels: [
-    { id: "basico", label: "Essencial" },
-    { id: "intermediario", label: "Intermediário" },
-    { id: "exclusivo", label: "Exclusivo" },
-  ],
+  version: 5,
+  levels: siteLevels,
   videos: [
-    { id: "v1", level: "exclusivo", category: "Motion Design", videoUrl: vimeo("1228911101"), featured: true },
-    { id: "v2", level: "exclusivo", category: "Animação", videoUrl: vimeo("1228913340"), featured: true },
-    { id: "v3", level: "exclusivo", category: "Criativo", videoUrl: vimeo("1228914134"), featured: true },
-    { id: "v4", level: "intermediario", category: "Motion Design", videoUrl: vimeo("1228906212"), featured: true },
-    { id: "v5", level: "intermediario", category: "Projeto Visual", videoUrl: vimeo("1228909757"), featured: true },
-    { id: "v6", level: "intermediario", category: "Animação", videoUrl: vimeo("1228910038"), featured: true },
-    { id: "v7", level: "basico", category: "Motion Design", videoUrl: vimeo("1229563896") },
-    { id: "v8", level: "basico", category: "Animação", videoUrl: vimeo("1229564190") },
-    { id: "v9", level: "intermediario", category: "Motion Design", videoUrl: vimeo("1230378323") },
+    { id: "v1", level: "profissional", category: "Motion Design", videoUrl: vimeo("1228911101"), featured: true },
+    { id: "v2", level: "profissional", category: "Animação", videoUrl: vimeo("1228913340"), featured: true },
+    { id: "v3", level: "profissional", category: "Criativo", videoUrl: vimeo("1228914134"), featured: true },
+    { id: "v4", level: "profissional", category: "Motion Design", videoUrl: vimeo("1228906212"), featured: true },
+    { id: "v5", level: "profissional", category: "Projeto Visual", videoUrl: vimeo("1228909757"), featured: true },
+    { id: "v6", level: "profissional", category: "Animação", videoUrl: vimeo("1228910038"), featured: true },
+    { id: "v7", level: "profissional", category: "Motion Design", videoUrl: vimeo("1229563896") },
+    { id: "v8", level: "profissional", category: "Animação", videoUrl: vimeo("1229564190") },
+    { id: "v9", level: "profissional", category: "Motion Design", videoUrl: vimeo("1230378323") },
+    { id: "v10", level: "profissional", category: "Motion Design", videoUrl: vimeo("1242502512") },
+    ...iaVideos,
   ],
   plans: [
     {
       id: "basico",
-      examplesLevel: "basico",
+      examplesLevel: "profissional",
       name: "Motion Essencial",
       price: "R$250",
       duration: "Até 30 segundos",
@@ -41,7 +82,7 @@ export const defaultContent: SiteContent = {
     },
     {
       id: "intermediario",
-      examplesLevel: "intermediario",
+      examplesLevel: "profissional",
       name: "Motion Intermediário",
       price: "A partir de R$350",
       duration: "Até 30 segundos",
@@ -59,7 +100,7 @@ export const defaultContent: SiteContent = {
     },
     {
       id: "exclusivo",
-      examplesLevel: "exclusivo",
+      examplesLevel: "profissional",
       name: "Motion Exclusivo",
       price: "A partir de R$750",
       duration: "Até 1 minuto",
@@ -74,30 +115,5 @@ export const defaultContent: SiteContent = {
         "Olá, Sam! Vi seu portfólio e tenho interesse no pacote Motion Exclusivo, a partir de R$750. Gostaria de conversar sobre meu projeto.",
     },
   ],
-  faq: [
-    {
-      question: "O valor pode mudar?",
-      answer:
-        "Sim. O valor pode variar de acordo com duração, complexidade, quantidade de cenas e necessidades específicas do projeto.",
-    },
-    {
-      question: "A narração está inclusa?",
-      answer:
-        "O pacote Exclusivo inclui IA Profissional. Nos demais projetos, a narração pode ser adicionada de acordo com a necessidade.",
-    },
-    {
-      question: "Posso solicitar alterações?",
-      answer: "Sim. A quantidade de alterações depende do pacote escolhido.",
-    },
-    {
-      question: "Não sei qual pacote escolher. O que faço?",
-      answer:
-        "Você pode utilizar a opção de projeto personalizado ou entrar em contato diretamente para explicar sua ideia.",
-    },
-    {
-      question: "Como começamos?",
-      answer:
-        "Envie sua ideia, roteiro ou referências pelo WhatsApp para que o projeto possa ser analisado.",
-    },
-  ],
+  faq: siteFaq,
 };

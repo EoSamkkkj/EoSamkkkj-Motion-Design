@@ -31,9 +31,9 @@ export default function HomeSection({ levels, featured }: HomeSectionProps) {
             <RevealText
               onLoad
               as="span"
-              className="font-mono text-xs uppercase tracking-[0.2em] text-green-dark"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-brand-dark"
             >
-              Motion Design • Edição • Criativos
+              Motion Design • Vídeos com IA • Artes
             </RevealText>
             <RevealText
               onLoad
@@ -46,7 +46,7 @@ export default function HomeSection({ levels, featured }: HomeSectionProps) {
               em{" "}
               <RotatingWord
                 words={["movimento.", "animação.", "criativos.", "resultado."]}
-                className="text-green"
+                className="text-brand"
               />
             </RevealText>
             <RevealText
@@ -67,7 +67,7 @@ export default function HomeSection({ levels, featured }: HomeSectionProps) {
                 <a
                   href="#projetos"
                   data-cursor="Ver"
-                  className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-green hover:text-green-dark"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:border-brand hover:text-brand-dark"
                 >
                   Ver projetos
                   <ArrowRight size={16} />
@@ -91,17 +91,17 @@ export default function HomeSection({ levels, featured }: HomeSectionProps) {
       </div>
 
       {/* MARQUEE */}
-      <div aria-hidden="true" className="overflow-hidden border-y border-ink/10 bg-green-mist py-5">
+      <div aria-hidden="true" className="overflow-hidden border-y border-ink/10 bg-brand-mist py-5">
         <div className="flex w-max animate-marquee">
           {[0, 1].map((set) => (
             <div key={set} className="flex shrink-0 items-center">
               {marqueeItems.map((item) => (
                 <span
                   key={`${set}-${item}`}
-                  className="mx-6 flex items-center gap-6 font-display text-lg font-medium tracking-tight text-green-dark sm:text-xl"
+                  className="mx-6 flex items-center gap-6 font-display text-lg font-medium tracking-tight text-brand-dark sm:text-xl"
                 >
                   {item}
-                  <span className="h-1.5 w-1.5 rounded-full bg-green" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                 </span>
               ))}
             </div>
@@ -123,7 +123,7 @@ export default function HomeSection({ levels, featured }: HomeSectionProps) {
                   quando você vê.
                 </>
               }
-              text="Uma seleção de projetos, animações e experimentos desenvolvidos ao longo do meu trabalho com Motion Design."
+              text="Motion feito cena por cena e vídeos com IA, lado a lado. Toque em qualquer um para assistir."
             />
           </div>
         </div>

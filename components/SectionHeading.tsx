@@ -35,7 +35,7 @@ export default function SectionHeading({
           as="span"
           className={cn(
             "font-mono text-xs uppercase tracking-[0.2em]",
-            isLight ? "text-green-light" : "text-green-dark"
+            isLight ? "text-brand-light" : "text-brand-dark"
           )}
         >
           {eyebrow}

@@ -27,7 +27,7 @@ export default function ProjetosSection({ levels, videos }: ProjetosSectionProps
                 trabalhos.
               </>
             }
-            text="Uma seleção dos meus trabalhos em Motion Design, animação e projetos visuais."
+            text="Escolha entre motion profissional e vídeos com IA e veja qual combina com a sua marca."
           />
         </div>
       </div>
@@ -38,14 +38,13 @@ export default function ProjetosSection({ levels, videos }: ProjetosSectionProps
             as="p"
             className="mt-10 max-w-2xl text-sm leading-relaxed text-steel"
           >
-            Os trabalhos apresentados representam diferentes níveis de produção.
-            Cada projeto é desenvolvido de acordo com sua proposta, duração e
-            complexidade.
+            Os vídeos com IA são produzidos pela Nozyx, minha agência. Cada projeto
+            é desenvolvido de acordo com sua proposta, duração e complexidade.
           </RevealText>
         </ProjectsExplorer>
       </div>
 
-      <div className="relative overflow-hidden border-t border-ink/10 bg-green-mist">
+      <div className="relative overflow-hidden border-t border-ink/10 bg-brand-mist">
         <MovingBackdrop variant="grid" />
         <div className="relative mx-auto flex max-w-content flex-col items-center gap-6 px-6 py-20 text-center sm:px-8 sm:py-28 lg:px-12">
           <SectionHeading

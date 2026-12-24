@@ -48,7 +48,7 @@ export default function Footer() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm text-graphite transition-colors hover:text-green-dark"
+                className="text-sm text-graphite transition-colors hover:text-brand-dark"
               >
                 {item.label}
               </a>
@@ -60,7 +60,7 @@ export default function Footer() {
               href={createWhatsAppLinkDefault(whatsappMessages.geral)}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-graphite transition-colors hover:text-green-dark"
+              className="text-sm text-graphite transition-colors hover:text-brand-dark"
             >
               WhatsApp — {siteConfig.whatsapp.display}
             </a>
@@ -73,7 +73,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="shrink-0 text-graphite transition-colors hover:text-green-dark"
+                    className="shrink-0 text-graphite transition-colors hover:text-brand-dark"
                   >
                     {s.icon}
                   </a>

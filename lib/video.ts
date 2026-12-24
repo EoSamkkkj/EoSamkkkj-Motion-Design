@@ -4,6 +4,8 @@
 export type VideoSource =
   | { kind: "vimeo"; id: string }
   | { kind: "youtube"; id: string }
+  /** streaming em pedaços, hospedado no próprio site (public/v/<nome>/index.m3u8) */
+  | { kind: "hls"; url: string }
   | { kind: "file"; url: string };
 
 export function parseVideo(url: string): VideoSource {
@@ -13,6 +15,7 @@ export function parseVideo(url: string): VideoSource {
     /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/
   );
   if (yt) return { kind: "youtube", id: yt[1] };
+  if (/\.m3u8($|\?)/.test(url)) return { kind: "hls", url };
   return { kind: "file", url };
 }
 
@@ -23,6 +26,7 @@ export function parseVideo(url: string): VideoSource {
  */
 export function videoThumbnail(src: VideoSource): string | null {
   if (src.kind === "youtube") return `https://i.ytimg.com/vi/${src.id}/hqdefault.jpg`;
+  if (src.kind === "hls") return src.url.replace(/[^/]+$/, "capa.webp");
   return null;
 }
 

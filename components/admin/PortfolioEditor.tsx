@@ -305,7 +305,7 @@ function AddVideo({ content, onChange, storageReady }: Props) {
     <Card
       title="Adicionar vídeo"
       subtitle="Cole o link do Vimeo/YouTube ou envie o arquivo do vídeo direto daqui."
-      className="border-green/30 bg-gradient-to-br from-white to-green-mist"
+      className="border-brand/30 bg-gradient-to-br from-white to-brand-mist"
     >
       <div className="mb-5 inline-flex rounded-full bg-cloud p-1">
         {([
@@ -340,14 +340,14 @@ function AddVideo({ content, onChange, storageReady }: Props) {
               accept="video/mp4,video/webm,video/quicktime"
               disabled={!storageReady || progress !== null}
               onChange={(e) => e.target.files?.[0] && sendFile(e.target.files[0])}
-              className={`${inputClass} file:mr-3 file:rounded-full file:border-0 file:bg-green file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-white`}
+              className={`${inputClass} file:mr-3 file:rounded-full file:border-0 file:bg-brand file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-white`}
             />
             {progress !== null && (
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink/10">
-                <motion.div className="h-full bg-green" animate={{ width: `${progress}%` }} />
+                <motion.div className="h-full bg-brand" animate={{ width: `${progress}%` }} />
               </div>
             )}
-            {progress !== null && <span className="text-xs text-green-dark">Enviando… {progress}%</span>}
+            {progress !== null && <span className="text-xs text-brand-dark">Enviando… {progress}%</span>}
           </Field>
         )}
 
@@ -368,7 +368,7 @@ function AddVideo({ content, onChange, storageReady }: Props) {
           <input value={duration} onChange={(e) => setDuration(e.target.value)} placeholder="0:30" className={inputClass} />
         </Field>
         <label className="flex items-center gap-3 self-end rounded-xl border border-ink/10 bg-white px-4 py-2.5 text-sm text-graphite">
-          <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="h-4 w-4 accent-green" />
+          <input type="checkbox" checked={featured} onChange={(e) => setFeatured(e.target.checked)} className="h-4 w-4 accent-brand" />
           Mostrar também no início do site
         </label>
       </div>

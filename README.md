@@ -52,10 +52,7 @@ abra `https://SEU-SITE/admin`, entre com a senha e use as abas:
   arquivo MP4/MOV/WEBM direto), escolher a seção, categoria, duração e se
   aparece no início; criar, renomear, reordenar e apagar seções do
   portfólio (Básico, Intermediário, ou qualquer nova).
-- **Preços:** criar, duplicar, editar, reordenar e apagar pacotes; destacar
-  um pacote e colocar selo ("Mais escolhido", "Novo"...). Se a mensagem do
-  WhatsApp ficar vazia, ela é gerada com o nome e o preço do pacote.
-- **Perguntas:** o FAQ da seção Preços.
+- **Perguntas:** o FAQ da seção Orçamento (o site não mostra preços).
 
 Clique em **Publicar** e o site atualiza na hora (sem novo deploy).
 
@@ -122,3 +119,7 @@ public/
 - Tipografia: a fonte principal é a SF Pro — o navegador usa a do próprio aparelho (iPhone, iPad, Mac, ou computador onde ela estiver instalada), já que a licença da Apple não permite hospedar o arquivo. Onde ela não existe, entra a Inter (carregada via Google Fonts em `app/layout.tsx`), a alternativa mais parecida. A JetBrains Mono fica nos rótulos técnicos, tipo os "timecodes".
 - Interações: rastro de keyframes (losangos do After Effects) seguindo o mouse/dedo e explosão a cada clique (`components/PointerFx.tsx`), cards de vídeo e preço que inclinam em 3D (`components/Tilt.tsx`), palavra do título trocando com animação (`components/RotatingWord.tsx`), timeline estilo After Effects com playhead e timecode (`components/TimelineStrip.tsx`), ícones das ferramentas e etapas do processo que reagem ao clique, barra de progresso de rolagem no topo, e fundos em movimento em todas as seções (`components/MovingBackdrop.tsx`). Tudo respeita "reduzir movimento".
 - Paleta e fontes seguem exatamente o briefing: verde `#00A651` como cor de destaque (~15% da interface), preto/cinza para contraste (~10%) e o restante em branco/off-white — com pequenas variações de tom entre as seções (Projetos, por exemplo, ganhou um fundo levemente acinzentado) para reforçar a sensação de "nova seção" ao rolar.
+
+## Vídeos com IA (Nozyx) e artes
+
+Os vídeos ficam em `public/v/<nome>/` em streaming (HLS), sem MP4 para baixar, com a capa em `capa.webp`. A lista está em `lib/content-defaults.ts` (`iaVideos`). As artes ficam em `public/artes/` e a lista em `data/artes.ts`.

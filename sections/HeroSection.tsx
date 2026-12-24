@@ -1,107 +1,93 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import Words from "@/components/Words";
+import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
 
-type Side = "motion" | "ia";
-
-// alterna um lado e o outro; trechos mudos em public/hero
-const clips: { file: string; side: Side }[] = [
-  { file: "i1", side: "ia" },
-  { file: "m2", side: "motion" },
-  { file: "i3", side: "ia" },
-  { file: "m1", side: "motion" },
-  { file: "i2", side: "ia" },
-  { file: "m3", side: "motion" },
-];
-
-const pop = { type: "spring", stiffness: 200, damping: 16 } as const;
-
-/**
- * A tela 9:16 fica parada no meio e só o que passa dentro dela muda: de um
- * lado o motion do Sam, do outro a IA da Nozyx. Passar o mouse (ou tocar) em
- * um lado puxa um vídeo daquele tipo.
- */
+/** Abertura: os trabalhos correm no fundo, a tela inteira, e o texto fica na frente. */
 export default function HeroSection() {
-  const [index, setIndex] = useState(0);
-  const video = useRef<HTMLVideoElement>(null);
+  const root = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const clip = clips[index];
+  const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end start"] });
+  const zoom = useTransform(scrollYProgress, [0, 1], reduce ? [1.12, 1.12] : [1.12, 1.4]);
+  const lift = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-35%"]);
+  const x = useSpring(0, { stiffness: 40, damping: 14 });
+  const y = useSpring(0, { stiffness: 40, damping: 14 });
 
   useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    if (reduce) el.pause();
-    else el.play().catch(() => {});
-  }, [index, reduce]);
-
-  const pull = (side: Side) =>
-    setIndex((i) => {
-      if (clips[i].side === side) return i;
-      return (i + 1) % clips.length;
-    });
-
-  const half = "relative flex min-h-0 flex-col px-5 py-6 sm:px-8 sm:py-10 lg:justify-end";
-  const word = "block font-extrabold leading-[0.85] tracking-[-0.045em] [word-spacing:0.08em] text-[clamp(4rem,21vw,7rem)] lg:text-[min(9.6vw,19dvh)]";
-  const text = "max-w-[17rem] text-base font-medium leading-snug sm:max-w-xs lg:text-lg";
+    if (reduce || !window.matchMedia("(hover: hover)").matches) return;
+    const move = (e: PointerEvent) => {
+      x.set((0.5 - e.clientX / window.innerWidth) * 50);
+      y.set((0.5 - e.clientY / window.innerHeight) * 36);
+    };
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, [reduce, x, y]);
 
   return (
-    <section
-      id="inicio"
-      className="relative grid h-[calc(100dvh-4rem)] max-h-[60rem] min-h-[39rem] grid-rows-2 overflow-hidden text-white lg:grid-cols-2 lg:grid-rows-1"
-    >
-        <div className={cn(half, "justify-start bg-ink")} onMouseEnter={() => pull("motion")}>
-          <motion.h1 className={cn(word, "self-start")} initial={{ y: 40 }} animate={{ y: 0 }} transition={pop}>
-            Motion<span className="sr-only"> design e vídeos com IA</span>
-          </motion.h1>
-          <p className={cn(text, "mt-3 lg:mt-6")}>Animado por mim, cena por cena, do storyboard ao som.</p>
-          <a href="#motion" className="btn mt-6 hidden self-start bg-white text-ink hover:bg-brand-soft lg:inline-flex">
-            Ver motion
-          </a>
-        </div>
-        <div
-          className={cn(half, "items-end justify-end bg-brand text-right")}
-          onMouseEnter={() => pull("ia")}
-        >
-          <motion.p
-            aria-hidden="true"
-            className={cn(word, "self-end")}
-            initial={{ y: 40 }}
-            animate={{ y: 0 }}
-            transition={{ ...pop, delay: 0.08 }}
-          >
-            e IA
-          </motion.p>
-          <p className={cn(text, "mt-3 lg:mt-6")}>Vídeos com inteligência artificial, pela Nozyx, minha agência.</p>
-          <a href="#ia" className="btn mt-6 hidden self-end bg-white text-ink hover:bg-ink hover:text-white lg:inline-flex">
-            Ver vídeos com IA
-          </a>
-        </div>
+    <section id="inicio" ref={root} className="relative flex h-[100svh] min-h-[38rem] items-end overflow-hidden bg-noite text-white">
+      <motion.div className="absolute inset-0" style={{ x, y, scale: zoom, rotate: -5 }} aria-hidden="true">
+        <Wall className="hidden sm:block" file="parede" />
+        <Wall className="sm:hidden" file="parede-m" />
+      </motion.div>
+      <div className="hero-scrim absolute inset-0" />
 
-      <motion.a
-        href={clip.side === "ia" ? "#ia" : "#motion"}
-        aria-label={clip.side === "ia" ? "Ver os vídeos com IA" : "Ver os motions"}
-        className="absolute left-1/2 top-1/2 block aspect-[9/16] h-[44%] overflow-hidden rounded-[1.75rem] bg-black border-[8px] border-white lg:h-[84%] lg:max-w-[27vw]"
-        style={{ x: "-50%", y: "-50%" }}
-        initial={{ scale: 0.8 }}
-        animate={{ scale: 1 }}
-        whileHover={{ scale: 1.03 }}
-        transition={{ ...pop, delay: 0.16 }}
-      >
-        <video
-          key={clip.file}
-          ref={video}
-          src={`/hero/${clip.file}.mp4`}
-          poster={`/hero/${clip.file}.webp`}
-          muted
-          autoPlay
-          playsInline
-          onEnded={() => setIndex((i) => (i + 1) % clips.length)}
-          onError={() => setIndex((i) => (i + 1) % clips.length)}
-          className="h-full w-full object-cover"
+      <motion.div style={{ y: lift }} className="relative w-full px-5 pb-10 sm:px-8 sm:pb-14">
+        <motion.div
+          initial={{ y: -90, rotate: -24 }}
+          animate={{ y: 0, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 170, damping: 10, delay: 0.1 }}
+          className="w-20 sm:w-28"
+        >
+          <Image src="/logo/logo-white.png" alt="Sam, de chapéu" width={638} height={638} priority className="hat w-full" />
+        </motion.div>
+        <Words
+          as="h1"
+          onLoad
+          text="Transformo ideias em movimento"
+          className="mt-4 max-w-[11em] text-[clamp(3rem,8.4vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em]"
         />
-      </motion.a>
+        <motion.div
+          initial={{ y: 40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 160, damping: 17, delay: 0.45 }}
+          className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12"
+        >
+          <p className="max-w-lg text-lg font-medium leading-snug sm:text-xl">
+            Sou o Sam, motion designer. Faço vídeos que prendem a atenção e fazem a sua marca ser entendida.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#projetos" className="btn min-h-14 bg-white px-7 text-lg text-ink hover:bg-verde-light">
+              Ver projetos
+            </a>
+            <a
+              href={createWhatsAppLinkDefault(whatsappMessages.geral)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn min-h-14 bg-verde-dark px-7 text-lg text-white hover:bg-white hover:text-ink"
+            >
+              Falar comigo
+            </a>
+          </div>
+        </motion.div>
+      </motion.div>
     </section>
+  );
+}
+
+function Wall({ file, className }: { file: string; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    // a versão que não é deste tamanho de tela nem começa a baixar
+    if (!el || getComputedStyle(el).display === "none") return;
+    el.src = `/loops/${file}.mp4`;
+    if (!reduce) el.play().catch(() => {});
+  }, [file, reduce]);
+  return (
+    <video ref={ref} poster="/loops/parede.webp" muted loop playsInline className={`${className} h-full w-full object-cover`} />
   );
 }

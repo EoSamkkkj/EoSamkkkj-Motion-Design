@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Rise from "@/components/Rise";
+import Words from "@/components/Words";
 import { artes } from "@/data/artes";
 import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -13,11 +14,11 @@ export default function ArtesSection() {
   const arte = artes[index];
 
   return (
-    <section id="artes" className="bg-brand-light px-5 py-20 text-ink sm:px-8 lg:py-32">
+    <section id="artes" className="bg-brand-light px-5 py-24 text-ink sm:px-8 lg:py-28">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
         <div className="lg:order-2 lg:flex lg:flex-col lg:justify-between lg:gap-10">
           <Rise className="flex flex-col gap-4">
-            <h2 className="title">Artes para redes sociais</h2>
+            <Words text="Artes para redes sociais" className="title" />
             <p className="max-w-md text-lg leading-snug">Posts e carrosséis com a cara da sua marca. Escolha um para ver de perto.</p>
           </Rise>
           <ul className="mt-8 hidden grid-cols-5 gap-4 lg:grid">
@@ -30,7 +31,7 @@ export default function ArtesSection() {
         </div>
 
         <Rise className="lg:order-1">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white">
+          <div className="relative mx-auto aspect-[4/5] overflow-hidden rounded-2xl bg-white lg:max-h-[70svh]">
             <AnimatePresence initial={false}>
               <motion.img
                 key={arte.file}

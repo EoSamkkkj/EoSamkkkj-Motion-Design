@@ -6,46 +6,45 @@ import type { FaqItem, PortfolioLevel, PortfolioVideo, SiteContent } from "./con
 
 const vimeo = (id: string) => `https://vimeo.com/${id}`;
 
-/** Os dois tipos de trabalho do site: o motion do Sam e os vídeos com IA da Nozyx. */
+/** Os dois tipos de trabalho do site: os motions do Sam e os vídeos da Nozyx. */
 export const siteLevels: PortfolioLevel[] = [
-  { id: "profissional", label: "Motion profissional" },
-  { id: "ia", label: "Vídeos com IA" },
+  { id: "profissional", label: "Sam" },
+  { id: "nozyx", label: "Nozyx" },
 ];
 
 /** Vídeos da Nozyx, hospedados em public/v (streaming, sem MP4 para baixar). */
-export const iaVideos: PortfolioVideo[] = [
-  { id: "ia-internet-5g", level: "ia", category: "Internet 5G", videoUrl: "/v/internet-5g/index.m3u8", duration: "0:22", featured: true },
-  { id: "ia-autopecas-narrado", level: "ia", category: "Autopeças", videoUrl: "/v/autopecas-narrado/index.m3u8", duration: "0:27", featured: true },
-  { id: "ia-motion-9x16", level: "ia", category: "Casa e empresa", videoUrl: "/v/motion-9x16/index.m3u8", duration: "0:41", featured: true },
-  { id: "ia-pacote-internet", level: "ia", category: "Pacote de internet", videoUrl: "/v/pacote-internet/index.m3u8", duration: "0:30", featured: true },
-  { id: "ia-optica", level: "ia", category: "Óptica", videoUrl: "/v/optica/index.m3u8", duration: "0:41" },
-  { id: "ia-autopecas-tipografia", level: "ia", category: "Tipografia animada", videoUrl: "/v/autopecas-tipografia/index.m3u8", duration: "0:30" },
-  { id: "ia-central-cliente", level: "ia", category: "Central do cliente", videoUrl: "/v/central-cliente/index.m3u8", duration: "0:33" },
-  { id: "ia-internet-ilimitada", level: "ia", category: "Internet ilimitada", videoUrl: "/v/internet-ilimitada/index.m3u8", duration: "0:24" },
-  { id: "ia-chip-esim", level: "ia", category: "Chip eSIM", videoUrl: "/v/chip-esim/index.m3u8", duration: "0:22" },
-  { id: "ia-black-friday", level: "ia", category: "Black Friday", videoUrl: "/v/black-friday/index.m3u8", duration: "0:25" },
-  { id: "ia-autopecas-v3", level: "ia", category: "Autopeças", videoUrl: "/v/autopecas-v3/index.m3u8", duration: "0:30" },
+export const nozyxVideos: PortfolioVideo[] = [
+  { id: "nz-internet-5g", level: "nozyx", category: "Internet 5G", videoUrl: "/v/internet-5g/index.m3u8", duration: "0:22", featured: true },
+  { id: "nz-autopecas-narrado", level: "nozyx", category: "Autopeças", videoUrl: "/v/autopecas-narrado/index.m3u8", duration: "0:27", featured: true },
+  { id: "nz-motion-9x16", level: "nozyx", category: "Controle de pragas", videoUrl: "/v/motion-9x16/index.m3u8", duration: "0:41", featured: true },
+  { id: "nz-pacote-internet", level: "nozyx", category: "Pacote de internet", videoUrl: "/v/pacote-internet/index.m3u8", duration: "0:30", featured: true },
+  { id: "nz-optica", level: "nozyx", category: "Óptica", videoUrl: "/v/optica/index.m3u8", duration: "0:41" },
+  { id: "nz-autopecas-tipografia", level: "nozyx", category: "Tipografia animada", videoUrl: "/v/autopecas-tipografia/index.m3u8", duration: "0:30" },
+  { id: "nz-central-cliente", level: "nozyx", category: "Central do cliente", videoUrl: "/v/central-cliente/index.m3u8", duration: "0:33" },
+  { id: "nz-internet-ilimitada", level: "nozyx", category: "Internet ilimitada", videoUrl: "/v/internet-ilimitada/index.m3u8", duration: "0:24" },
+  { id: "nz-chip-esim", level: "nozyx", category: "Chip eSIM", videoUrl: "/v/chip-esim/index.m3u8", duration: "0:22" },
+  { id: "nz-black-friday", level: "nozyx", category: "Black Friday", videoUrl: "/v/black-friday/index.m3u8", duration: "0:25" },
+  { id: "nz-autopecas-v3", level: "nozyx", category: "Autopeças", videoUrl: "/v/autopecas-v3/index.m3u8", duration: "0:30" },
 ];
 
 export const siteFaq: FaqItem[] = [
-  {
-    question: "Qual a diferença entre motion profissional e vídeo com IA?",
-    answer:
-      "O motion profissional é animado cena por cena, sob medida para a sua marca. O vídeo com IA usa inteligência artificial em parte da produção. Me conte a sua ideia e eu indico o caminho certo.",
-  },
   {
     question: "Quanto custa um vídeo?",
     answer:
       "Depende da duração, do estilo e da quantidade. Me chame no WhatsApp com a sua ideia e eu te passo um orçamento.",
   },
   {
-    question: "Vocês também fazem artes?",
-    answer: "Sim. Posts e carrosséis para redes sociais, com a cara da sua marca.",
+    question: "Qual a diferença entre você e a Nozyx?",
+    answer:
+      "Comigo, o vídeo é exclusivo e feito do zero. Na Nozyx, o processo é mais enxuto: fica pronto antes e custa menos. A direção é minha nos dois.",
   },
   {
-    question: "Como começamos?",
-    answer:
-      "Envie sua ideia, roteiro ou referências pelo WhatsApp para que o projeto possa ser analisado.",
+    question: "Preciso ter o roteiro pronto?",
+    answer: "Não. Me conte o que você vende e para quem. Se já tiver texto, imagens ou referências, melhor ainda.",
+  },
+  {
+    question: "Vocês também fazem artes?",
+    answer: "Sim. Posts e carrosséis para redes sociais, com a cara da sua marca.",
   },
 ];
 
@@ -63,7 +62,7 @@ export const defaultContent: SiteContent = {
     { id: "v8", level: "profissional", category: "Animação", videoUrl: vimeo("1229564190") },
     { id: "v9", level: "profissional", category: "Motion Design", videoUrl: vimeo("1230378323") },
     { id: "v10", level: "profissional", category: "Motion Design", videoUrl: vimeo("1242502512") },
-    ...iaVideos,
+    ...nozyxVideos,
   ],
   plans: [
     {

@@ -4,16 +4,15 @@ import { useState } from "react";
 import { artQuantityOptions, durationOptions, kindOptions, narrationOptions } from "@/data/prices";
 import { buildPedidoMessage, createWhatsAppLinkDefault } from "@/lib/whatsapp";
 
-type Kind = (typeof kindOptions)[number]["value"];
+export type Kind = (typeof kindOptions)[number]["value"];
 
 /** O pedido é uma frase: a pessoa completa e ela vai pronta para o WhatsApp. */
-export default function PedidoForm() {
-  const [kind, setKind] = useState<Kind>("motion");
+export default function PedidoForm({ kind, onKind, verde }: { kind: Kind; onKind: (k: Kind) => void; verde: boolean }) {
   const [duracao, setDuracao] = useState(durationOptions[1]);
   const [narracao, setNarracao] = useState(narrationOptions[0]);
   const [quantidade, setQuantidade] = useState(artQuantityOptions[1]);
   const [marca, setMarca] = useState("");
-  const isVideo = kind === "motion" || kind === "ia";
+  const isVideo = kind === "motion" || kind === "nozyx";
 
   const message = buildPedidoMessage({
     tipo: kindOptions.find((k) => k.value === kind)!.label,
@@ -22,10 +21,10 @@ export default function PedidoForm() {
   });
 
   return (
-    <div className="flex flex-col items-start gap-10">
+    <div className={verde ? "pedido-verde flex flex-col items-start gap-10" : "flex flex-col items-start gap-10"}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-4 text-2xl font-bold tracking-tight sm:text-4xl">
         <span>Quero</span>
-        <Pick label="O que você precisa" value={kind} onChange={(v) => setKind(v as Kind)} options={kindOptions} />
+        <Pick label="O que você precisa" value={kind} onChange={(v) => onKind(v as Kind)} options={kindOptions} />
         {isVideo && (
           <>
             <span>de</span>

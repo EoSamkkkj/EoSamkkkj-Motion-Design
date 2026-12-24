@@ -1,7 +1,7 @@
 // Opções da frase "Quero…" da seção Orçamento.
 export const kindOptions = [
-  { value: "motion", label: "um motion profissional" },
-  { value: "ia", label: "um vídeo com IA" },
+  { value: "motion", label: "um motion exclusivo" },
+  { value: "nozyx", label: "um vídeo da Nozyx" },
   { value: "artes", label: "artes para redes sociais" },
   { value: "ajuda", label: "ajuda para escolher" },
 ] as const;

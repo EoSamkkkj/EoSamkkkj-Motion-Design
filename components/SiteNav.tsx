@@ -1,21 +1,71 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
 import NozyxMark from "./NozyxMark";
 
-/** Barra simples: as duas marcas, os links e um botão. */
+/** A barra acompanha a história: verde e com o rosto do Sam no começo, azul e com a Nozyx depois da virada. */
 export default function SiteNav() {
+  const [top, setTop] = useState(true);
+  const [nozyx, setNozyx] = useState(false);
+
+  useEffect(() => {
+    const read = () => {
+      setTop(window.scrollY < 40);
+      const el = document.getElementById("nozyx");
+      const end = document.getElementById("orcamento");
+      const mid = window.innerHeight * 0.5;
+      setNozyx(
+        !!el && !!end && el.getBoundingClientRect().top + el.offsetHeight * 0.45 < mid && end.getBoundingClientRect().top > mid
+      );
+    };
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 bg-ink text-white">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 text-white transition-colors duration-500",
+        top ? "bg-transparent" : nozyx ? "bg-noite-azul" : "bg-noite"
+      )}
+    >
       <div className="mx-auto flex h-16 items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#inicio" className="flex items-center gap-3 rounded" aria-label="Sam e Nozyx, voltar ao início">
-          <Image src="/logo/logo-white.png" alt="" width={36} height={36} priority className="h-9 w-9 object-contain" />
-          <NozyxMark className="h-6 w-6 text-white" />
-          <span className="hidden text-base font-bold sm:block">{siteConfig.name}</span>
+        <a href={nozyx ? "#nozyx" : "#inicio"} className="flex h-10 min-w-10 items-center rounded">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={nozyx ? "n" : "s"}
+              initial={{ y: 34, rotate: 20, opacity: 0 }}
+              animate={{ y: 0, rotate: 0, opacity: 1 }}
+              exit={{ y: -34, rotate: -20, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 320, damping: 17 }}
+              className="flex items-center gap-3 text-lg font-bold tracking-tight"
+            >
+              {nozyx ? (
+                <>
+                  <NozyxMark className="h-7 w-7" /> Nozyx
+                </>
+              ) : (
+                <>
+                  <Image src="/logo/logo-white.png" alt="" width={40} height={40} priority className="h-10 w-10 object-contain" />
+                  {siteConfig.name}
+                </>
+              )}
+            </motion.span>
+          </AnimatePresence>
         </a>
-        <nav aria-label="Navegação principal" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Navegação principal" className="hidden items-center gap-8 lg:flex">
           {siteConfig.nav.map((n) => (
-            <a key={n.href} href={n.href} className="rounded text-base font-medium text-white transition-colors hover:text-brand-soft">
+            <a key={n.href} href={n.href} className="navlink rounded text-base font-medium">
               {n.label}
             </a>
           ))}
@@ -24,9 +74,10 @@ export default function SiteNav() {
           href={createWhatsAppLinkDefault(whatsappMessages.geral)}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn bg-brand text-white hover:bg-white hover:text-ink"
+          className={cn("btn text-white hover:bg-white hover:text-ink", nozyx ? "bg-brand" : "bg-verde-dark")}
         >
-          Chamar no WhatsApp
+          <span className="sm:hidden">Chamar</span>
+          <span className="hidden sm:inline">Chamar no WhatsApp</span>
         </a>
       </div>
     </header>

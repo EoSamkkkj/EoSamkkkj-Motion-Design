@@ -1,63 +1,83 @@
+"use client";
+
 import Image from "next/image";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import Rise from "@/components/Rise";
-import { processSteps } from "@/data/tools";
+import Words from "@/components/Words";
+import { tools } from "@/data/tools";
 
 export default function SobreSection() {
+  const card = useRef<HTMLDivElement>(null);
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-16, 16]), { stiffness: 160, damping: 12 });
+  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [14, -14]), { stiffness: 160, damping: 12 });
+
   return (
-    <section id="sobre" className="bg-white text-ink">
-      <div className="grid lg:grid-cols-2">
-        <div className="relative flex min-h-[22rem] items-center justify-center overflow-hidden bg-brand lg:min-h-[44rem]">
-          <Image
-            src="/logo/logo-white.png"
-            alt="Logo do Sam: um rosto de chapéu"
-            width={638}
-            height={638}
-            className="hat w-[78%] max-w-[36rem]"
-          />
-        </div>
-        <div className="flex flex-col justify-center gap-6 px-5 py-20 sm:px-8 lg:px-16">
-          <Rise>
-            <h2 className="title">Quem faz é o Sam</h2>
-          </Rise>
-          <Rise delay={0.07} className="flex max-w-xl flex-col gap-5 text-lg leading-relaxed">
+    <section id="sobre" className="overflow-hidden bg-verde-dark px-5 py-20 text-white sm:px-8 lg:py-32">
+      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <motion.div
+          ref={card}
+          onPointerMove={(e) => {
+            const r = card.current!.getBoundingClientRect();
+            px.set((e.clientX - r.left) / r.width - 0.5);
+            py.set((e.clientY - r.top) / r.height - 0.5);
+          }}
+          onPointerLeave={() => {
+            px.set(0);
+            py.set(0);
+          }}
+          initial={{ scale: 0.7, rotate: -8 }}
+          whileInView={{ scale: 1, rotate: 0 }}
+          viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+          transition={{ type: "spring", stiffness: 140, damping: 12 }}
+          style={{ rotateX, rotateY, transformPerspective: 900 }}
+          className="relative flex aspect-square items-center justify-center rounded-[2.5rem] bg-verde"
+        >
+          <Image src="/logo/logo-white.png" alt="Logo do Sam: um rosto de chapéu" width={638} height={638} className="hat w-[72%]" />
+        </motion.div>
+
+        <div>
+          <Words text="Quem sou eu" className="title" />
+          <Rise delay={0.1} className="mt-6 flex max-w-xl flex-col gap-5 text-lg leading-relaxed sm:text-xl">
             <p>
-              Sou motion designer com mais de 4 anos de experiência no mercado. Crio vídeos que não apenas sejam
-              bonitos, mas que comuniquem bem e mantenham a atenção de quem está assistindo.
+              Sou o Sam, motion designer com mais de 4 anos de mercado. Não quero que o vídeo seja só bonito: ele precisa
+              comunicar e segurar quem está assistindo.
             </p>
-            <p>
-              Também sou o criador da Nozyx, minha agência de vídeos com IA e artes para redes sociais. Você fala
-              comigo do começo ao fim, seja qual for o caminho.
-            </p>
-            <p>Trabalho com Figma, After Effects e Premiere Pro.</p>
+            <p>Quem conversa com você, quem desenha e quem anima sou eu. Do primeiro rascunho ao último efeito sonoro.</p>
           </Rise>
         </div>
       </div>
 
-      <div className="px-5 py-20 sm:px-8 lg:py-32">
-        <Rise>
-          <h2 className="title">Da ideia à entrega</h2>
-        </Rise>
-        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5">
-          {processSteps.map((step, i) => (
-            <li key={step.number} className={STEP[i % STEP.length]}>
-              <Rise delay={i * 0.07} className="flex h-full flex-col justify-between gap-8">
-                <h3 className="text-3xl font-extrabold tracking-tight">{step.title}</h3>
-                <p className="text-base leading-snug">{step.description}</p>
+      <div className="mt-20 lg:mt-32">
+        <Words text="O que eu uso" className="title" />
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {tools.map((t, i) => (
+            <li key={t.id}>
+              <Rise delay={i * 0.09} className="h-full">
+                <motion.div
+                  whileHover="hover"
+                  className="flex h-full flex-col gap-8 rounded-3xl bg-noite p-7 lg:p-9"
+                >
+                  <motion.span
+                    variants={{ hover: { rotate: [0, -14, 10, 0], scale: 1.15 } }}
+                    animate={{ y: [0, -10, 0] }}
+                    transition={{ duration: 2.8 + i * 0.4, repeat: Infinity, ease: "easeInOut", rotate: { duration: 0.5 }, scale: { type: "spring", stiffness: 300, damping: 12 } }}
+                    className="block h-20 w-20"
+                  >
+                    <Image src={`/tools/${t.id}.png`} alt="" width={160} height={160} className="h-full w-full object-contain" />
+                  </motion.span>
+                  <span>
+                    <span className="block text-3xl font-extrabold tracking-tight">{t.title}</span>
+                    <span className="mt-2 block text-lg leading-snug">{t.description}</span>
+                  </span>
+                </motion.div>
               </Rise>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );
 }
-
-// cada etapa começa um degrau abaixo da anterior e a cor vai enchendo
-const base = "rounded-2xl p-6 lg:min-h-[17rem]";
-const STEP = [
-  `${base} bg-brand-mist`,
-  `${base} bg-brand-light lg:mt-8`,
-  `${base} bg-brand-soft lg:mt-16`,
-  `${base} bg-brand text-white lg:mt-24`,
-  `${base} bg-ink text-white lg:mt-32`,
-];

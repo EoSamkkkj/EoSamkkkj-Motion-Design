@@ -12,7 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Pular para o conteúdo
       </a>
       <SiteNav />
-      <main id="conteudo">{children}</main>
+      <main id="conteudo" className="relative">{children}</main>
       <Footer />
     </MotionProvider>
   );

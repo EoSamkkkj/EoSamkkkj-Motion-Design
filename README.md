@@ -29,7 +29,11 @@ npm start
 
 ## Como o site é organizado agora
 
-Página única (`app/(site)/page.tsx`): abertura dividida com a tela 9:16 no meio (`HeroSection`), rolo de motions (`MotionReel`), parede de vídeos com IA (`IaWall`), artes, quem faz, orçamento em frase e perguntas. As capas e os nomes dos vídeos do Vimeo ficam em `data/capas.ts` e `public/capas/`; os trechos mudos da abertura, em `public/hero/`.
+Página única (`app/(site)/page.tsx`): abertura com a parede de vídeos, projetos do Sam por cliente, quem sou, como trabalho, a virada para a Nozyx, projetos da Nozyx por cliente, artes e orçamento.
+
+- **História de cada cliente** (texto, cores, desenho e vídeos): `data/projetos.ts`.
+- **Trechos mudos** dos vídeos: `public/loops/`. A parede da abertura é `parede.mp4` (computador) e `parede-m.mp4` (celular).
+- Vídeo apagado no painel some da aba do cliente; vídeo novo entra em "Mais trabalhos" até ganhar um capítulo.
 
 ## O que editar
 
@@ -118,6 +122,6 @@ public/
 - Interações: rastro de keyframes (losangos do After Effects) seguindo o mouse/dedo e explosão a cada clique (`components/PointerFx.tsx`), cards de vídeo e preço que inclinam em 3D (`components/Tilt.tsx`), palavra do título trocando com animação (`components/RotatingWord.tsx`), timeline estilo After Effects com playhead e timecode (`components/TimelineStrip.tsx`), ícones das ferramentas e etapas do processo que reagem ao clique, barra de progresso de rolagem no topo, e fundos em movimento em todas as seções (`components/MovingBackdrop.tsx`). Tudo respeita "reduzir movimento".
 - Paleta e fontes seguem exatamente o briefing: verde `#00A651` como cor de destaque (~15% da interface), preto/cinza para contraste (~10%) e o restante em branco/off-white — com pequenas variações de tom entre as seções (Projetos, por exemplo, ganhou um fundo levemente acinzentado) para reforçar a sensação de "nova seção" ao rolar.
 
-## Vídeos com IA (Nozyx) e artes
+## Vídeos da Nozyx e artes
 
-Os vídeos ficam em `public/v/<nome>/` em streaming (HLS), sem MP4 para baixar, com a capa em `capa.webp`. A lista está em `lib/content-defaults.ts` (`iaVideos`). As artes ficam em `public/artes/` e a lista em `data/artes.ts`.
+Os vídeos ficam em `public/v/<nome>/` em streaming (HLS), sem MP4 para baixar, com a capa em `capa.webp`. As artes ficam em `public/artes/` e a lista em `data/artes.ts`.

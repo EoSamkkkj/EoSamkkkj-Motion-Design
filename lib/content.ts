@@ -1,7 +1,7 @@
 import "server-only";
 import { del, list, put } from "@vercel/blob";
 import { revalidateTag, unstable_cache } from "next/cache";
-import { defaultContent, iaVideos, siteFaq, siteLevels } from "./content-defaults";
+import { defaultContent, nozyxVideos, siteFaq, siteLevels } from "./content-defaults";
 import type {
   FaqItem,
   PortfolioLevel,
@@ -113,7 +113,7 @@ function upgradeFromV4(r: Record<string, unknown>): Record<string, unknown> {
       ...[...arr(r.videos)]
         .sort((a, b) => rank(a) - rank(b))
         .map((v) => (old.has(String(v?.level)) ? { ...v, level: "profissional" } : v)),
-      ...iaVideos,
+      ...nozyxVideos,
     ],
     plans: arr(r.plans).map((p) =>
       old.has(String(p?.examplesLevel)) ? { ...p, examplesLevel: "profissional" } : p

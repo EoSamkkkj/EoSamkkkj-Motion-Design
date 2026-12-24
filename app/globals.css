@@ -19,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -129,15 +129,9 @@ body {
 }
 
 .bg-ink :focus-visible,
-.bg-brand :focus-visible {
+.bg-brand :focus-visible,
+.text-white :focus-visible {
   outline-color: #ffffff;
-}
-
-@media (min-width: 1024px) {
-  .wall > li:nth-child(4n + 2),
-  .wall > li:nth-child(4n) {
-    transform: translateY(var(--shift, 0px));
-  }
 }
 
 /* o chapéu balança devagar, sem parar */
@@ -153,4 +147,41 @@ body {
   50% {
     transform: rotate(3deg) translateY(-14px);
   }
+}
+
+.hero-scrim {
+  background: linear-gradient(to top, rgba(6, 21, 13, 0.95) 6%, rgba(6, 21, 13, 0.62) 42%, rgba(6, 21, 13, 0.06) 76%, rgba(6, 21, 13, 0.5));
+}
+
+.no-bar {
+  scrollbar-width: none;
+}
+
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* link que ganha uma barra com quique */
+.navlink {
+  position: relative;
+}
+
+.navlink::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 3px;
+  border-radius: 9px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.navlink:hover::after {
+  transform: scaleX(1);
+}
+
+/* a frase do pedido troca de cor com o lado escolhido */
+.pedido-verde .field {
+  background-color: #007a3e;
 }

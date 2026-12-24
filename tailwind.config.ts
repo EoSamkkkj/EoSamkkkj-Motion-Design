@@ -19,6 +19,13 @@ const config: Config = {
           light: "#DDEEFF",
           mist: "#F3F8FF",
         },
+        verde: {
+          DEFAULT: "#00A651",
+          dark: "#007A3E",
+          neon: "#3BE477",
+          light: "#D1F0D7",
+        },
+        noite: { DEFAULT: "#06150D", azul: "#0B1B3D" },
         ink: "#1F2430",
         graphite: "#3A4152",
         steel: "#6B7280",
@@ -30,6 +37,7 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
+        tela: "0 24px 60px -18px rgba(0, 0, 0, 0.45)",
         soft: "0 1px 2px rgba(31, 36, 48, 0.04), 0 8px 24px -8px rgba(31, 36, 48, 0.08)",
         glow: "0 0 0 1px rgba(47, 123, 245, 0.15), 0 12px 40px -12px rgba(47, 123, 245, 0.35)",
       },

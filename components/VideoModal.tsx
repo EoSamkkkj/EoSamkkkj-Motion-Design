@@ -6,7 +6,9 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { parseVideo, videoPlayerEmbed } from "@/lib/video";
 import type { PortfolioVideo } from "@/lib/content-types";
 import HlsVideo from "./HlsVideo";
-import { DEFAULT_RATIO } from "./VideoCard";
+
+/** Formato padrão quando o Vimeo/YouTube não informa: vertical, como os Reels. */
+const DEFAULT_RATIO = 9 / 16;
 
 interface VideoModalProps {
   video: PortfolioVideo | null;

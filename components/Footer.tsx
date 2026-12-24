@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
+import Words from "./Words";
 
 export default function Footer() {
   const { instagram, tiktok, youtube } = siteConfig.social;
@@ -11,32 +13,37 @@ export default function Footer() {
   ].filter((l) => l.href);
 
   return (
-    <footer className="overflow-hidden bg-brand px-5 pb-8 pt-16 text-white sm:px-8 lg:pt-24">
-      <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">
+    <footer className="overflow-hidden bg-verde-dark px-5 pb-8 pt-20 text-white sm:px-8 lg:pt-28">
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <Image src="/logo/logo-white.png" alt="" width={638} height={638} className="hat w-28 lg:w-40" />
+          <Words
+            text="Bora mexer a sua marca?"
+            className="mt-6 max-w-[8em] text-[clamp(3rem,9.5vw,9.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em]"
+          />
+        </div>
         <a
           href={createWhatsAppLinkDefault(whatsappMessages.geral)}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-2xl font-bold tracking-tight transition-colors hover:text-ink sm:text-4xl"
+          className="btn min-h-16 self-start bg-white px-9 text-xl text-ink hover:bg-verde-light lg:mb-4 lg:self-auto"
         >
-          WhatsApp {siteConfig.whatsapp.display}
+          Chamar no WhatsApp
         </a>
-        <nav aria-label="Navegação do rodapé" className="grid grid-cols-2 gap-x-12 gap-y-3 sm:grid-cols-4">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              {...(l.href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-              className="py-1 text-base font-medium transition-colors hover:text-ink"
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
       </div>
-      <p className="mt-16 whitespace-nowrap text-[16vw] font-extrabold leading-[0.95] lg:text-[17.2vw] tracking-[-0.06em] lg:mt-24">
-        Sam + Nozyx
-      </p>
+      <nav aria-label="Navegação do rodapé" className="mt-16 flex flex-wrap gap-x-8 gap-y-3 lg:mt-24">
+        {links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            {...(l.href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+            className="navlink py-1 text-base font-medium"
+          >
+            {l.label}
+          </a>
+        ))}
+        <span className="py-1 text-base font-medium lg:ml-auto">{siteConfig.whatsapp.display}</span>
+      </nav>
     </footer>
   );
 }

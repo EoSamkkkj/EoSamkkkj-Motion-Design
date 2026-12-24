@@ -1,8 +1,8 @@
 export const siteConfig = {
-  name: "Sam + Nozyx",
-  title: "Sam + Nozyx: motion design e vídeos com IA",
+  name: "EoSamKkkj",
+  title: "EoSamKkkj, motion designer",
   description:
-    "Motion design profissional, vídeos com IA e artes para a sua marca. Veja os trabalhos e chame no WhatsApp.",
+    "Motion design que prende a atenção. Veja como cada vídeo foi criado e conheça a Nozyx, minha agência de vídeos rápidos.",
   url: "https://eosamkkkj.vercel.app",
   whatsapp: {
     // Número sem formatação, usado nos links wa.me
@@ -11,10 +11,11 @@ export const siteConfig = {
     display: "+55 98 8588-1239",
   },
   nav: [
-    { label: "Motion", href: "#motion" },
-    { label: "Vídeos com IA", href: "#ia" },
+    { label: "Projetos", href: "#projetos" },
+    { label: "Quem sou", href: "#sobre" },
+    { label: "Como trabalho", href: "#processo" },
+    { label: "Nozyx", href: "#nozyx" },
     { label: "Artes", href: "#artes" },
-    { label: "Quem faz", href: "#sobre" },
     { label: "Orçamento", href: "#orcamento" },
   ],
   // Deixe vazio até Sam enviar os links reais — nunca inventamos URLs de rede social.

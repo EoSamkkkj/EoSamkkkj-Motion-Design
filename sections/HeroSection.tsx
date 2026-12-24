@@ -1,18 +1,24 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import Words from "@/components/Words";
+import Chapeu from "@/components/Chapeu";
+import TrocaPalavra from "@/components/TrocaPalavra";
 import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
 
-/** Abertura: os trabalhos correm no fundo, a tela inteira, e o texto fica na frente. */
+const sobe = (i: number) => ({
+  initial: { y: 46, opacity: 0 },
+  animate: { y: 0, opacity: 1 },
+  transition: { type: "spring", stiffness: 190, damping: 15, delay: 0.25 + i * 0.09 } as const,
+});
+
+/** Abertura: fundo branco, os trabalhos correndo clarinhos atrás e o Sam no centro. */
 export default function HeroSection() {
   const root = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end start"] });
   const zoom = useTransform(scrollYProgress, [0, 1], reduce ? [1.12, 1.12] : [1.12, 1.4]);
-  const lift = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-35%"]);
+  const lift = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "18%"]);
   const x = useSpring(0, { stiffness: 40, damping: 14 });
   const y = useSpring(0, { stiffness: 40, damping: 14 });
 
@@ -27,50 +33,54 @@ export default function HeroSection() {
   }, [reduce, x, y]);
 
   return (
-    <section id="inicio" ref={root} className="relative flex h-[100svh] min-h-[38rem] items-end overflow-hidden bg-noite text-white">
-      <motion.div className="absolute inset-0" style={{ x, y, scale: zoom, rotate: -5 }} aria-hidden="true">
+    <section
+      id="inicio"
+      ref={root}
+      className="relative flex min-h-[100svh] flex-col items-center overflow-hidden bg-white px-5 pb-16 pt-[clamp(5rem,11svh,8rem)] text-center text-verde-deep sm:px-8"
+    >
+      <motion.div className="absolute inset-0 opacity-[0.2]" style={{ x, y, scale: zoom, rotate: -5 }} aria-hidden="true">
         <Wall className="hidden sm:block" file="parede" />
         <Wall className="sm:hidden" file="parede-m" />
       </motion.div>
-      <div className="hero-scrim absolute inset-0" />
+      <div className="hero-luz absolute inset-0" />
 
-      <motion.div style={{ y: lift }} className="relative w-full px-5 pb-10 sm:px-8 sm:pb-14">
-        <motion.div
-          initial={{ y: -90, rotate: -24 }}
-          animate={{ y: 0, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 170, damping: 10, delay: 0.1 }}
-          className="w-20 sm:w-28"
+      <motion.div style={{ y: lift }} className="relative flex w-full flex-col items-center">
+        <Chapeu className="w-[clamp(6.5rem,20svh,13rem)]" pintura="verde-vivo" />
+
+        <motion.p {...sobe(0)} className="mt-5 text-xl font-semibold tracking-tight sm:text-3xl">
+          Eu sou o <strong className="font-extrabold text-verde">Sam</strong>, motion designer
+        </motion.p>
+
+        <h1
+          aria-label="Transformo ideias em movimento"
+          className="mt-4 text-[14vw] sm:text-[min(8.2vw,14.5svh,8rem)] font-extrabold leading-[1] tracking-[-0.045em]"
         >
-          <Image src="/logo/logo-white.png" alt="Sam, de chapéu" width={638} height={638} priority className="hat w-full" />
-        </motion.div>
-        <Words
-          as="h1"
-          onLoad
-          text="Transformo ideias em movimento"
-          className="mt-4 max-w-[11em] text-[clamp(3rem,8.4vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em]"
-        />
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 160, damping: 17, delay: 0.45 }}
-          className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12"
-        >
-          <p className="max-w-lg text-lg font-medium leading-snug sm:text-xl">
-            Sou o Sam, motion designer. Faço vídeos que prendem a atenção e fazem a sua marca ser entendida.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#projetos" className="btn min-h-14 bg-white px-7 text-lg text-ink hover:bg-verde-light">
-              Ver projetos
-            </a>
-            <a
-              href={createWhatsAppLinkDefault(whatsappMessages.geral)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn min-h-14 bg-verde-dark px-7 text-lg text-white hover:bg-white hover:text-ink"
-            >
-              Falar comigo
-            </a>
-          </div>
+          <motion.span aria-hidden="true" {...sobe(1)} className="block sm:whitespace-nowrap">
+            Transformo <br className="sm:hidden" />
+            <span className="text-verde">ideias</span> em
+          </motion.span>
+          <motion.span {...sobe(2)} className="block pb-[0.14em]">
+            <TrocaPalavra palavras={["movimento", "atenção", "desejo", "vendas", "história"]} className="text-verde-dark" />
+          </motion.span>
+        </h1>
+
+        <motion.p {...sobe(3)} className="mt-4 max-w-xl text-balance text-lg font-medium leading-snug sm:text-xl">
+          Faço vídeos que <b className="font-extrabold text-verde-dark">prendem a atenção</b> e fazem a sua marca ser{" "}
+          <b className="font-extrabold text-verde-dark">entendida</b>.
+        </motion.p>
+
+        <motion.div {...sobe(4)} className="mt-7 flex flex-wrap justify-center gap-3">
+          <a href="#projetos" className="btn min-h-14 bg-verde-dark px-8 text-lg text-white hover:bg-verde-deep">
+            Ver projetos
+          </a>
+          <a
+            href={createWhatsAppLinkDefault(whatsappMessages.geral)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn min-h-14 bg-verde-light px-8 text-lg text-verde-deep hover:bg-verde-neon"
+          >
+            Falar comigo
+          </a>
         </motion.div>
       </motion.div>
     </section>

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { siteConfig } from "@/config/site";
@@ -35,7 +34,8 @@ export default function SiteNav() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 text-white transition-colors duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
+        top ? "text-verde-deep" : "text-white",
         top ? "bg-transparent" : nozyx ? "bg-noite-azul" : "bg-noite"
       )}
     >
@@ -56,7 +56,11 @@ export default function SiteNav() {
                 </>
               ) : (
                 <>
-                  <Image src="/logo/logo-white.png" alt="" width={40} height={40} priority className="h-10 w-10 object-contain" />
+                  <span
+                    aria-hidden="true"
+                    className="h-10 w-10 bg-current"
+                    style={{ mask: "url(/logo/logo-white.png) center / contain no-repeat", WebkitMask: "url(/logo/logo-white.png) center / contain no-repeat" }}
+                  />
                   {siteConfig.name}
                 </>
               )}

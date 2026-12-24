@@ -134,23 +134,22 @@ body {
   outline-color: #ffffff;
 }
 
-/* o chapéu balança devagar, sem parar */
-.hat {
-  animation: hat 7s ease-in-out infinite;
+/* clareia o miolo, para o texto ler bem em cima dos vídeos */
+.hero-luz {
+  background: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(255, 255, 255, 0.86) 30%, rgba(255, 255, 255, 0));
 }
 
-@keyframes hat {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg) translateY(-14px);
-  }
+/* verdes da marca passeando dentro da logo */
+.verde-vivo {
+  background: linear-gradient(120deg, #00401f, #007a3e 25%, #00c45f 50%, #007a3e 75%, #00401f);
+  background-size: 300% 100%;
+  animation: verde-vivo 6s linear infinite;
 }
 
-.hero-scrim {
-  background: linear-gradient(to top, rgba(6, 21, 13, 0.95) 6%, rgba(6, 21, 13, 0.62) 42%, rgba(6, 21, 13, 0.06) 76%, rgba(6, 21, 13, 0.5));
+@keyframes verde-vivo {
+  to {
+    background-position: -300% 0;
+  }
 }
 
 .no-bar {

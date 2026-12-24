@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import Chapeu from "@/components/Chapeu";
 import Rise from "@/components/Rise";
 import Words from "@/components/Words";
 import { tools } from "@/data/tools";
@@ -35,7 +36,7 @@ export default function SobreSection() {
           style={{ rotateX, rotateY, transformPerspective: 900 }}
           className="relative flex aspect-square items-center justify-center rounded-[2.5rem] bg-verde"
         >
-          <Image src="/logo/logo-white.png" alt="Logo do Sam: um rosto de chapéu" width={638} height={638} className="hat w-[72%]" />
+          <Chapeu className="w-[66%] text-white" />
         </motion.div>
 
         <div>

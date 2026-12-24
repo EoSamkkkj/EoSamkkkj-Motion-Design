@@ -30,10 +30,10 @@ export default function Words({
       {text.split(" ").map((w, i) => (
         <Fragment key={i}>
         {i > 0 && " "}
-        <span aria-hidden="true" className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
+        <span aria-hidden="true" className="-mx-[0.1em] -mb-[0.2em] -mt-[0.12em] inline-block overflow-hidden px-[0.1em] pb-[0.2em] pt-[0.12em] align-bottom">
           <motion.span
             className="inline-block"
-            variants={{ off: { y: "115%", rotate: 7 }, on: { y: 0, rotate: 0 } }}
+            variants={{ off: { y: "125%", rotate: 7 }, on: { y: 0, rotate: 0 } }}
             transition={{ type: "spring", stiffness: 170, damping: 15 }}
           >
             {w}

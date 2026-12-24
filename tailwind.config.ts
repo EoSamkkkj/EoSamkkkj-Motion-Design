@@ -23,6 +23,7 @@ const config: Config = {
           DEFAULT: "#00A651",
           dark: "#007A3E",
           neon: "#3BE477",
+          deep: "#00401F",
           light: "#D1F0D7",
         },
         noite: { DEFAULT: "#06150D", azul: "#0B1B3D" },

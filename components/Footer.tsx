@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
+import Chapeu from "./Chapeu";
 import Words from "./Words";
 
 export default function Footer() {
@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="overflow-hidden bg-verde-dark px-5 pb-8 pt-20 text-white sm:px-8 lg:pt-28">
       <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <Image src="/logo/logo-white.png" alt="" width={638} height={638} className="hat w-28 lg:w-40" />
+          <Chapeu className="w-28 text-white lg:w-40" />
           <Words
             text="Bora mexer a sua marca?"
             className="mt-6 max-w-[8em] text-[clamp(3rem,9.5vw,9.5rem)] font-extrabold leading-[0.92] tracking-[-0.05em]"

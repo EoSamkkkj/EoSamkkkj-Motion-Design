@@ -51,7 +51,7 @@ export default function LoginForm({ configured }: { configured: boolean }) {
           </div>
           <div>
             <p className="font-display text-lg font-semibold tracking-tight">Painel do site</p>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">EoSamKkkj</p>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">eosam.motion</p>
           </div>
         </div>
 

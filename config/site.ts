@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "EoSamKkkj",
-  title: "EoSamKkkj, motion designer",
+  name: "eosam.motion",
+  title: "eosam.motion | Sam, motion designer",
   description:
     "Motion design que prende a atenção. Veja como cada vídeo foi criado e conheça a Nozyx, minha agência de vídeos rápidos.",
   url: "https://eosamkkkj.vercel.app",
@@ -20,8 +20,8 @@ export const siteConfig = {
   ],
   // Deixe vazio até Sam enviar os links reais — nunca inventamos URLs de rede social.
   social: {
-    instagram: "https://www.instagram.com/eosamkkkj/",
-    tiktok: "https://www.tiktok.com/@eosamkkkj",
+    instagram: "https://www.instagram.com/eosam.motion/",
+    tiktok: "https://www.tiktok.com/@eosam.motion",
     youtube: "https://www.youtube.com/@Eosamkkkj",
   },
 };

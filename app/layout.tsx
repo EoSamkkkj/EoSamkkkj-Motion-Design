@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "animação",
     "edição de vídeo",
     "portfólio",
-    "EoSamKkkj",
+    "eosam.motion",
   ],
   openGraph: {
     title: siteConfig.title,

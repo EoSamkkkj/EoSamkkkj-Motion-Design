@@ -57,26 +57,14 @@ export default function VideoModal({
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label={`Projeto — ${video.category}`}
+          aria-label={`Vídeo: ${video.category}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[95] flex items-center justify-center overflow-hidden bg-ink/95 p-4 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[95] flex items-center justify-center overflow-hidden bg-ink p-4 sm:p-8"
           onClick={onClose}
         >
-          {/* a própria capa, desfocada, vira o fundo */}
-          {video.meta?.thumbnail && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-25">
-              <img
-                key={video.id}
-                src={video.meta.thumbnail}
-                alt=""
-                className="video-fade-in h-full w-full scale-125 object-cover blur-3xl"
-              />
-            </div>
-          )}
-
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -89,12 +77,12 @@ export default function VideoModal({
               width: `min(calc((100dvh - ${footer ? 13 : 9}rem) * ${ratio}), calc(100vw - 2rem), 64rem)`,
             }}
           >
-            <div className="mb-3 flex items-center justify-between gap-3 text-white/80">
-              <span className="min-w-0 truncate font-mono text-[11px] uppercase tracking-widest">
-                {levelLabel} · {video.category}
+            <div className="mb-3 flex items-center justify-between gap-3 text-white">
+              <span className="min-w-0 truncate text-base font-semibold">
+                {video.meta?.title ?? video.category}
                 {many && (
-                  <span className="ml-2 text-white/45">
-                    {index + 1} / {total}
+                  <span className="ml-3 font-medium tabular-nums">
+                    {index + 1} de {total}
                   </span>
                 )}
               </span>
@@ -102,10 +90,9 @@ export default function VideoModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Fechar vídeo"
-                data-cursor="Fechar"
-                whileHover={{ rotate: 90, scale: 1.1 }}
+                whileHover={{ rotate: 90 }}
                 whileTap={{ scale: 0.85 }}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-brand hover:text-brand"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-brand hover:text-white"
               >
                 <X size={18} />
               </motion.button>
@@ -119,7 +106,7 @@ export default function VideoModal({
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.2 }}
                 style={{ aspectRatio: ratio }}
-                className="w-full overflow-hidden rounded-2xl bg-black shadow-2xl ring-1 ring-white/10"
+                className="w-full overflow-hidden rounded-2xl bg-black"
               >
                 {embed ? (
                   <iframe
@@ -138,7 +125,7 @@ export default function VideoModal({
             </AnimatePresence>
 
             {footer && (
-              <div className="mt-4 text-balance text-center text-sm leading-relaxed text-white/80">{footer}</div>
+              <div className="mt-4 text-balance text-center text-sm leading-relaxed text-white">{footer}</div>
             )}
 
             {many && (
@@ -168,10 +155,9 @@ function NavButton({ dir, onClick }: { dir: "prev" | "next"; onClick?: () => voi
       type="button"
       onClick={onClick}
       aria-label={dir === "prev" ? "Vídeo anterior" : "Próximo vídeo"}
-      data-cursor={dir === "prev" ? "Anterior" : "Próximo"}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.88 }}
-      className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-black/35 text-white backdrop-blur-md transition-colors hover:border-brand hover:bg-brand"
+      className="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-ink transition-colors hover:bg-brand hover:text-white"
     >
       <Icon size={22} />
     </motion.button>

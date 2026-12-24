@@ -8,14 +8,6 @@ export function createWhatsAppLink(phone: string, message: string): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
-/** Mensagem padrão de um pacote, quando o painel deixa o campo vazio. */
-export function planMessage(name: string, price: string): string {
-  // "A partir de R$350" → "…pacote X, a partir de R$350."
-  const from = /^a partir de\s+/i.test(price);
-  const suffix = !price ? "" : from ? `, ${price.charAt(0).toLowerCase()}${price.slice(1)}` : ` de ${price}`;
-  return `Olá, Sam! Vi seu portfólio e tenho interesse no pacote ${name}${suffix}. Gostaria de conversar sobre meu projeto.`;
-}
-
 /**
  * Atalho usando o número oficial configurado em config/site.ts.
  */
@@ -31,55 +23,15 @@ export const whatsappMessages = {
     `Olá, Sam! Vi seu portfólio e quero um vídeo como esse: ${tema} (${tipo}).`,
 };
 
-export interface CustomProjectRequest {
-  duracao: string;
+export interface Pedido {
   tipo: string;
-  narracao: string;
-  efeitos: string;
-  quantidade: number | string;
-  descricao: string;
+  detalhes: string[];
+  marca: string;
 }
 
-export function buildCustomProjectMessage(req: CustomProjectRequest): string {
-  const descricao = req.descricao.trim() || "(não informado)";
-  const linhas = [
-    ["O que preciso", req.tipo],
-    ["Duração", req.duracao],
-    ["Narração", req.narracao],
-    ["Efeitos sonoros", req.efeitos],
-  ]
-    .filter(([, v]) => v)
-    .map(([k, v]) => `${k}: ${v}`)
-    .join("\n");
-  return `Olá, Sam! Vi seu portfólio e gostaria de solicitar um orçamento personalizado.
-
-${linhas}
-Quantidade: ${req.quantidade}
-
-Sobre o projeto:
-${descricao}
-
-Gostaria de conversar sobre os detalhes e valores.`;
-}
-
-export interface ProposalRequest {
-  valor: string;
-  mensagem: string;
-}
-
-/**
- * Mensagem para quando o próprio cliente sugere um valor e envia sua
- * proposta — sem calcular ou validar o valor, só encaminha o que a
- * pessoa digitou para o Sam avaliar.
- */
-export function buildProposalMessage(req: ProposalRequest): string {
-  const mensagem = req.mensagem.trim() || "(não informado)";
-  return `Olá, Sam! Vi seu portfólio e gostaria de fazer uma proposta de orçamento.
-
-Valor sugerido: ${req.valor}
-
-Sobre o projeto:
-${mensagem}
-
-Gostaria de conversar sobre a viabilidade e os detalhes.`;
+/** A frase completada na seção Orçamento, pronta para enviar. */
+export function buildPedidoMessage({ tipo, detalhes, marca }: Pedido): string {
+  const para = marca.trim() ? ` para ${marca.trim()}` : "";
+  const extra = detalhes.length ? ` (${detalhes.join(", ")})` : "";
+  return `Olá, Sam! Vi seu portfólio e quero ${tipo}${extra}${para}. Podemos conversar?`;
 }

@@ -1,82 +1,39 @@
-import { ChevronDown } from "lucide-react";
-import SectionHeading from "@/components/SectionHeading";
-import CustomProjectBuilder from "@/components/CustomProjectBuilder";
-import WhatsAppCTA from "@/components/WhatsAppCTA";
-import RevealText from "@/components/RevealText";
-import SectionReveal from "@/components/SectionReveal";
-import BackgroundLoop from "@/components/BackgroundLoop";
-import MovingBackdrop from "@/components/MovingBackdrop";
+import PedidoForm from "@/components/PedidoForm";
+import Rise from "@/components/Rise";
 import type { FaqItem } from "@/lib/content-types";
-import { createWhatsAppLinkDefault, whatsappMessages } from "@/lib/whatsapp";
 
-interface OrcamentoSectionProps {
-  faq: FaqItem[];
-}
-
-export default function OrcamentoSection({ faq }: OrcamentoSectionProps) {
+export default function OrcamentoSection({ faq }: { faq: FaqItem[] }) {
   return (
-    <SectionReveal id="orcamento">
-      <div className="relative overflow-hidden px-6 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <BackgroundLoop src="/backgrounds/bg-precos.gif" />
-        <div className="relative z-10 mx-auto grid max-w-content gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
-          <SectionHeading
-            eyebrow="Orçamento"
-            headline={
-              <>
-                Me conta
-                <br />
-                sua ideia.
-              </>
-            }
-            text="Marque o que você precisa. A mensagem já vai pronta para o meu WhatsApp e a gente combina o resto por lá."
-          />
-          <CustomProjectBuilder />
+    <>
+      <section id="orcamento" className="bg-ink px-5 py-20 text-white sm:px-8 lg:py-32">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+          <Rise className="flex flex-col gap-4">
+            <h2 className="title">Me conta sua ideia</h2>
+            <p className="max-w-sm text-lg leading-snug">
+              Complete a frase. Ela vai pronta para o meu WhatsApp e a gente combina o resto por lá.
+            </p>
+          </Rise>
+          <Rise delay={0.08}>
+            <PedidoForm />
+          </Rise>
         </div>
-      </div>
+      </section>
 
-      <div className="mx-auto max-w-content px-6 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <SectionHeading eyebrow="Dúvidas" headline="Perguntas frequentes." />
-        <div className="mt-12 flex max-w-2xl flex-col divide-y divide-ink/10 border-y border-ink/10">
-          {faq.map((item, i) => (
-            <RevealText key={item.question} delay={i * 0.04} as="details" className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-medium tracking-tight text-ink sm:text-lg">
-                {item.question}
-                <ChevronDown
-                  size={18}
-                  className="shrink-0 text-steel transition-transform duration-300 group-open:rotate-180"
-                />
-              </summary>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-graphite sm:text-base">
-                {item.answer}
-              </p>
-            </RevealText>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative overflow-hidden bg-ink">
-        <MovingBackdrop variant="aurora" />
-        <div className="relative mx-auto flex max-w-content flex-col items-center gap-7 px-6 py-20 text-center sm:px-8 sm:py-28 lg:px-12">
-          <SectionHeading
-            align="center"
-            tone="light"
-            headline={
-              <>
-                Sua ideia pode
-                <br />
-                ser a próxima.
-              </>
-            }
-            text="Vamos transformar seu projeto em movimento."
-          />
-          <WhatsAppCTA
-            href={createWhatsAppLinkDefault(whatsappMessages.geral)}
-            cursorLabel="WhatsApp"
-          >
-            Falar comigo ↗
-          </WhatsAppCTA>
-        </div>
-      </div>
-    </SectionReveal>
+      {faq.length > 0 && (
+        <section id="duvidas" className="bg-brand-mist px-5 py-20 text-ink sm:px-8 lg:py-32">
+          <Rise>
+            <h2 className="title">Perguntas de quem chega</h2>
+          </Rise>
+          <dl className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2 lg:mt-14">
+            {faq.map((item, i) => (
+              <Rise key={item.question} delay={(i % 2) * 0.07}>
+                <dt className="text-xl font-bold leading-snug tracking-tight sm:text-2xl">{item.question}</dt>
+                <dd className="mt-3 max-w-xl text-lg leading-relaxed">{item.answer}</dd>
+              </Rise>
+            ))}
+          </dl>
+        </section>
+      )}
+    </>
   );
 }

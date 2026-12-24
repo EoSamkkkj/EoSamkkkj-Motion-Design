@@ -29,9 +29,7 @@ npm start
 
 ## Como o site é organizado agora
 
-O site é uma página única com rolagem: em vez de quatro páginas separadas, existe uma página central (`app/page.tsx`) que empilha as quatro seções — Início, Projetos, Sobre mim e Preços — uma embaixo da outra. A pessoa pode simplesmente rolar para baixo e ver cada uma aparecer com uma transição suave, ou usar o menu no topo para pular direto para qualquer seção (a rolagem é suave e o item ativo no menu se atualiza sozinho conforme a rolagem passa por cada seção).
-
-Links antigos como `/projetos`, `/sobre` e `/precos` continuam funcionando — eles redirecionam automaticamente para a seção correspondente na página única, então nenhum link que você já tenha compartilhado quebra.
+Página única (`app/(site)/page.tsx`): abertura dividida com a tela 9:16 no meio (`HeroSection`), rolo de motions (`MotionReel`), parede de vídeos com IA (`IaWall`), artes, quem faz, orçamento em frase e perguntas. As capas e os nomes dos vídeos do Vimeo ficam em `data/capas.ts` e `public/capas/`; os trechos mudos da abertura, em `public/hero/`.
 
 ## O que editar
 

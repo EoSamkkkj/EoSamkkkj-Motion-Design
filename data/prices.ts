@@ -1,25 +1,19 @@
-// Opções do configurador "Monte seu projeto".
-// As perguntas frequentes são editadas pelo painel (/admin).
+// Opções da frase "Quero…" da seção Orçamento.
+export const kindOptions = [
+  { value: "motion", label: "um motion profissional" },
+  { value: "ia", label: "um vídeo com IA" },
+  { value: "artes", label: "artes para redes sociais" },
+  { value: "ajuda", label: "ajuda para escolher" },
+] as const;
 
 export const durationOptions = [
-  "Até 15 segundos",
-  "Até 30 segundos",
-  "Até 45 segundos",
-  "Até 1 minuto",
-  "Mais de 1 minuto",
+  "até 15 segundos",
+  "até 30 segundos",
+  "até 1 minuto",
+  "mais de 1 minuto",
+  "duração a combinar",
 ];
 
-export const projectTypeOptions = [
-  "Motion profissional",
-  "Vídeo com IA",
-  "Artes",
-  "Ainda não sei",
-];
+export const narrationOptions = ["com narração", "sem narração", "narração a combinar"];
 
-export const narrationOptions = [
-  "Não preciso",
-  "Quero com narração",
-  "Quero conversar sobre isso",
-];
-
-export const sfxOptions = ["Sim", "Não"];
+export const artQuantityOptions = ["1 arte", "4 artes", "8 artes", "quantidade a combinar"];

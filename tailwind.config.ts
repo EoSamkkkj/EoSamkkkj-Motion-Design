@@ -12,7 +12,8 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          DEFAULT: "#2F7BF5",
+          DEFAULT: "#1F6AEC",
+          soft: "#9CCBFF",
           dark: "#1B5FD0",
           deep: "#123F8F",
           light: "#DDEEFF",
@@ -37,6 +38,7 @@ const config: Config = {
       },
       transitionTimingFunction: {
         premium: "cubic-bezier(0.16, 1, 0.3, 1)",
+        bounce: "cubic-bezier(0.34, 1.56, 0.64, 1)",
       },
       keyframes: {
         marquee: {

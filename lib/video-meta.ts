@@ -1,5 +1,6 @@
 import "server-only";
 import type { PortfolioVideo, VideoMeta } from "./content-types";
+import { vimeoCapas } from "@/data/capas";
 import { parseVideo, videoThumbnail } from "./video";
 
 // Busca no Vimeo/YouTube (oEmbed) a capa, o formato e a duração de cada
@@ -34,10 +35,12 @@ async function fetchMeta(url: string): Promise<VideoMeta | undefined> {
     const height = Number(d.height);
     // shorts do YouTube vêm com o oEmbed horizontal; o link entrega o formato
     const vertical = src.kind === "youtube" && /\/shorts\//.test(url);
+    const own = src.kind === "vimeo" ? vimeoCapas[src.id] : undefined;
     return {
-      title: typeof d.title === "string" ? d.title : undefined,
-      thumbnail:
-        src.kind === "youtube"
+      title: own,
+      thumbnail: own
+        ? `/capas/${(src as { id: string }).id}.webp`
+        : src.kind === "youtube"
           ? `https://i.ytimg.com/vi/${src.id}/${vertical ? "oar2" : "maxresdefault"}.jpg`
           : typeof d.thumbnail_url === "string"
             ? d.thumbnail_url

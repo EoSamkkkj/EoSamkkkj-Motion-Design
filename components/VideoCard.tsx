@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
-import { motion } from "motion/react";
 import { parseVideo, videoPreviewEmbed, videoThumbnail } from "@/lib/video";
 import type { PortfolioVideo } from "@/lib/content-types";
 import { cn } from "@/lib/utils";
 import HlsVideo from "./HlsVideo";
-import Tilt from "./Tilt";
 
 interface VideoCardProps {
   video: PortfolioVideo;
@@ -16,8 +14,6 @@ interface VideoCardProps {
   onHoverStart: () => void;
   onHoverEnd: () => void;
   onOpen: () => void;
-  /** sem animação de entrada nem tilt (usado na faixa do início) */
-  plain?: boolean;
   className?: string;
 }
 
@@ -31,10 +27,8 @@ export default function VideoCard({
   onHoverStart,
   onHoverEnd,
   onOpen,
-  plain = false,
   className,
 }: VideoCardProps) {
-  const [thumbLoaded, setThumbLoaded] = useState(false);
   // a capa só sai de cena quando o preview já está tocando — sem flash preto
   const [previewReady, setPreviewReady] = useState(false);
   const src = parseVideo(video.videoUrl);
@@ -76,7 +70,7 @@ export default function VideoCard({
     }
   }
 
-  const card = (
+  return (
     <button
       type="button"
       onClick={onOpen}
@@ -84,113 +78,79 @@ export default function VideoCard({
       onMouseLeave={onHoverEnd}
       onFocus={onHoverStart}
       onBlur={onHoverEnd}
-      data-cursor="Play"
-      style={{ aspectRatio: ratio }}
-      className="group relative block w-full overflow-hidden rounded-2xl bg-ink text-left shadow-soft ring-1 ring-ink/5 transition-shadow duration-500 hover:shadow-glow"
-      aria-label={`Assistir projeto de ${levelLabel} — ${video.category}`}
+      className={cn("group block text-left", className)}
+      aria-label={`Assistir ${video.meta?.title ?? video.category}, ${levelLabel}`}
     >
-      {/* preview silencioso, só monta quando ativo (hover no desktop) */}
-      {isActive &&
-        (preview ? (
-          <iframe
-            src={preview}
-            title=""
-            tabIndex={-1}
-            allow="autoplay"
-            ref={frameRef}
-            onLoad={listenToPlayer}
-            className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03]"
-          />
-        ) : src.kind === "hls" ? (
-          <HlsVideo
-            url={src.url}
-            autoPlay
-            muted
-            loop
-            onPlaying={() => setPreviewReady(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          />
-        ) : src.kind === "file" ? (
-          <video
-            src={src.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            onPlaying={() => setPreviewReady(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          />
-        ) : null)}
-
-      {/* capa */}
-      {thumb ? (
-        <img
-          src={thumb}
-          alt=""
-          loading="lazy"
-          // capa que veio do cache pode terminar antes do React assumir a página
-          ref={(el) => {
-            if (el?.complete && el.naturalWidth) setThumbLoaded(true);
-          }}
-          onLoad={() => setThumbLoaded(true)}
-          className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-premium",
-            !thumbLoaded && "opacity-0",
-            isActive && previewReady ? "scale-105 opacity-0" : "group-hover:scale-105"
-          )}
-        />
-      ) : src.kind === "file" && !isActive ? (
-        <video
-          src={`${src.url}#t=0.5`}
-          muted
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      ) : null}
-
-      {/* brilho enquanto a capa carrega */}
-      {thumb && !thumbLoaded && <span className="shimmer absolute inset-0" />}
-
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/0 via-45% to-ink/25" />
-
-      <span className="absolute left-3 top-3 rounded-full bg-black/35 px-2.5 py-1 font-mono text-[9px] uppercase tracking-widest text-white backdrop-blur-md sm:left-4 sm:top-4 sm:text-[10px]">
-        {video.category}
-      </span>
-
-      {/* play central, some quando o preview começa */}
       <span
-        className={cn(
-          "absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-md transition-all duration-500 ease-premium sm:h-14 sm:w-14",
-          "group-hover:scale-110 group-hover:border-brand group-hover:bg-brand",
-          isActive && previewReady && "scale-75 opacity-0"
-        )}
+        style={{ aspectRatio: ratio }}
+        className="relative block w-full overflow-hidden rounded-2xl bg-black transition-transform duration-500 ease-bounce group-hover:-translate-y-2 group-active:scale-[0.97]"
       >
-        <Play size={18} className="ml-0.5 fill-white" />
+        {/* preview silencioso, só monta com o mouse em cima */}
+        {isActive &&
+          (preview ? (
+            <iframe
+              src={preview}
+              title=""
+              tabIndex={-1}
+              allow="autoplay"
+              ref={frameRef}
+              onLoad={listenToPlayer}
+              className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03]"
+            />
+          ) : src.kind === "hls" ? (
+            <HlsVideo
+              url={src.url}
+              autoPlay
+              muted
+              loop
+              onPlaying={() => setPreviewReady(true)}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+          ) : src.kind === "file" ? (
+            <video
+              src={src.url}
+              autoPlay
+              muted
+              loop
+              playsInline
+              onPlaying={() => setPreviewReady(true)}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+          ) : null)}
+
+        {thumb ? (
+          <img
+            src={thumb}
+            alt=""
+            loading="lazy"
+            className={cn(
+              "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
+              isActive && previewReady && "opacity-0"
+            )}
+          />
+        ) : src.kind === "file" && !isActive ? (
+          <video
+            src={`${src.url}#t=0.5`}
+            muted
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : null}
+
+        <span
+          className={cn(
+            "absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition duration-500 ease-bounce group-hover:scale-125",
+            isActive && previewReady && "opacity-0"
+          )}
+        >
+          <Play size={16} className="ml-0.5 fill-current" />
+        </span>
       </span>
-
-      <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2 text-white sm:inset-x-4 sm:bottom-4">
-        <span className="text-xs font-medium sm:text-sm">{levelLabel}</span>
-        {duration && (
-          <span className="rounded-md bg-black/40 px-1.5 py-0.5 font-mono text-[10px] text-white/90 backdrop-blur-md sm:text-xs">
-            {duration}
-          </span>
-        )}
-      </div>
+      <span className="mt-3 flex items-baseline justify-between gap-3 text-base font-semibold">
+        <span>{video.meta?.title ?? video.category}</span>
+        {duration && <span className="font-medium tabular-nums">{duration}</span>}
+      </span>
     </button>
-  );
-
-  if (plain) return <div className={className}>{card}</div>;
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 30, scale: 0.96 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-8% 0px" }}
-      transition={{ type: "spring", stiffness: 240, damping: 17, mass: 0.7 }}
-    >
-      <Tilt className="rounded-2xl">{card}</Tilt>
-    </motion.div>
   );
 }

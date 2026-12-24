@@ -25,6 +25,7 @@ export interface PortfolioVideo {
 }
 
 export interface VideoMeta {
+  /** nome do projeto, quando está em data/capas.ts */
   title?: string;
   thumbnail?: string;
   /** largura ÷ altura (9:16 = 0.5625) */

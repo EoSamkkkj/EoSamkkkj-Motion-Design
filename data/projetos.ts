@@ -49,6 +49,24 @@ export const foraDoSite = ["1229564190"];
 
 export const projetos: Projeto[] = [
   {
+    id: "anm",
+    cliente: "Advanced Neo Music",
+    ramo: "Gravadora inspirada no K-pop",
+    dono: "sam",
+    cor: { fundo: "#08070F", texto: "#FFFFFF", destaque: "#B9A2FF", sobreDestaque: "#0B0716" },
+    paleta: ["#1B1430", "#8B5CF6", "#7FDDE6", "#EDEDF5"],
+    motivo: "estrela",
+    texto:
+      "Uma gravadora do Amapá que sonha grande. O vídeo não tem narração: quem conta a história é a imagem, a música e pouca palavra na tela.",
+    detalhes: [
+      ["Cor de metal líquido", "O cromado com reflexo roxo e azul saiu da própria logo e pinta o vídeo todo."],
+      ["Uma cena vira a outra", "A luz do palco vira um ponto no globo, atravessa o mundo e abre a logo."],
+      ["Objetos em 3D", "Logo, microfone e pedestal foram modelados e iluminados só para esse vídeo."],
+    ],
+    videos: [site("anm", "Beyond the Future", "anm")],
+    cenas: cenas("anm"),
+  },
+  {
     id: "reload",
     cliente: "Reload",
     ramo: "Suplementos",
@@ -68,24 +86,6 @@ export const projetos: Projeto[] = [
       vimeo("1228914134", "Reload", "reload"),
       vimeo("1228911101", "Reload 2", "reload-2"),
     ],
-  },
-  {
-    id: "anm",
-    cliente: "Advanced Neo Music",
-    ramo: "Gravadora inspirada no K-pop",
-    dono: "sam",
-    cor: { fundo: "#08070F", texto: "#FFFFFF", destaque: "#B9A2FF", sobreDestaque: "#0B0716" },
-    paleta: ["#1B1430", "#8B5CF6", "#7FDDE6", "#EDEDF5"],
-    motivo: "estrela",
-    texto:
-      "Uma gravadora do Amapá que sonha grande. O vídeo não tem narração: quem conta a história é a imagem, a música e pouca palavra na tela.",
-    detalhes: [
-      ["Cor de metal líquido", "O cromado com reflexo roxo e azul saiu da própria logo e pinta o vídeo todo."],
-      ["Uma cena vira a outra", "A luz do palco vira um ponto no globo, atravessa o mundo e abre a logo."],
-      ["Objetos em 3D", "Logo, microfone e pedestal foram modelados e iluminados só para esse vídeo."],
-    ],
-    videos: [site("anm", "Beyond the Future", "anm")],
-    cenas: cenas("anm"),
   },
   {
     id: "rine",

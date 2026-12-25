@@ -3,7 +3,7 @@ export const siteConfig = {
   title: "eosam.motion | Sam, motion designer",
   description:
     "Motion design que prende a atenção. Veja como cada vídeo foi criado e conheça a Nozyx, minha agência de vídeos rápidos.",
-  url: "https://eosam-motion.vercel.app",
+  url: "https://eosam.com.br",
   whatsapp: {
     // Número sem formatação, usado nos links wa.me
     phone: "559885881239",

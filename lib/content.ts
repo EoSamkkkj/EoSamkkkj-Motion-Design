@@ -1,7 +1,7 @@
 import "server-only";
 import { del, list, put } from "@vercel/blob";
 import { revalidateTag, unstable_cache } from "next/cache";
-import { defaultContent, nozyxVideos, siteFaq, siteLevels } from "./content-defaults";
+import { defaultContent, nozyxVideos, videosV6, siteFaq, siteLevels } from "./content-defaults";
 import type {
   FaqItem,
   PortfolioLevel,
@@ -122,9 +122,19 @@ function upgradeFromV4(r: Record<string, unknown>): Record<string, unknown> {
   };
 }
 
+/** v5 → v6: entram os vídeos da EPTO e da Advanced Neo Music. */
+function upgradeFromV5(r: Record<string, unknown>): Record<string, unknown> {
+  if (typeof r.version === "number" && r.version >= 6) return r;
+  const videos = (Array.isArray(r.videos) ? r.videos : []) as Record<string, unknown>[];
+  const ids = new Set(videos.map((v) => v?.id));
+  return { ...r, version: 6, videos: [...videos, ...videosV6.filter((v) => !ids.has(v.id))] };
+}
+
 /** Garante o formato esperado e descarta qualquer campo estranho. */
 export function normalizeContent(raw: unknown): SiteContent {
-  const r = upgradeFromV4(upgradeFromV3(upgradeFromV2(upgradeFromV1((raw ?? {}) as Record<string, unknown>))));
+  const r = upgradeFromV5(
+    upgradeFromV4(upgradeFromV3(upgradeFromV2(upgradeFromV1((raw ?? {}) as Record<string, unknown>))))
+  );
   const arr = (v: unknown) => (Array.isArray(v) ? v : []);
 
   const levels: PortfolioLevel[] = arr(r.levels)
@@ -167,7 +177,7 @@ export function normalizeContent(raw: unknown): SiteContent {
     .filter((f) => f.question && f.answer);
 
   return {
-    version: 5,
+    version: 6,
     levels: levels.length ? levels : defaultContent.levels,
     videos,
     plans,
@@ -200,7 +210,7 @@ export async function getContentFresh(): Promise<SiteContent> {
 
 /** Versão em cache para o site público; renovada a cada publicação. */
 // a versão na chave faz um deploy com formato novo não reaproveitar o cache antigo
-export const getContent = unstable_cache(getContentFresh, [TAG, "v5"], { tags: [TAG] });
+export const getContent = unstable_cache(getContentFresh, [TAG, "v6"], { tags: [TAG] });
 
 export async function saveContent(content: SiteContent): Promise<SiteContent> {
   if (!storageEnabled()) {

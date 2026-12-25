@@ -27,6 +27,14 @@ export const nozyxVideos: PortfolioVideo[] = [
   { id: "nz-autopecas-v3", level: "nozyx", category: "Autopeças", videoUrl: "/v/autopecas-v3/index.m3u8", duration: "0:30" },
 ];
 
+/** Entraram em 25/12/2026 (versão 6 do conteúdo). */
+export const videosV6: PortfolioVideo[] = [
+  { id: "s-anm", level: "profissional", category: "Gravadora", videoUrl: "/v/anm/index.m3u8", duration: "0:30" },
+  { id: "nz-epto-carlos", level: "nozyx", category: "Aplicativo automotivo", videoUrl: "/v/epto-carlos/index.m3u8", duration: "0:20" },
+  { id: "nz-epto-linha", level: "nozyx", category: "Aplicativo automotivo", videoUrl: "/v/epto-linha/index.m3u8", duration: "0:25" },
+  { id: "nz-epto-linha-3d", level: "nozyx", category: "Aplicativo automotivo", videoUrl: "/v/epto-linha-3d/index.m3u8", duration: "0:30" },
+];
+
 export const siteFaq: FaqItem[] = [
   {
     question: "Quanto custa um vídeo?",
@@ -49,7 +57,7 @@ export const siteFaq: FaqItem[] = [
 ];
 
 export const defaultContent: SiteContent = {
-  version: 5,
+  version: 6,
   levels: siteLevels,
   videos: [
     { id: "v1", level: "profissional", category: "Motion Design", videoUrl: vimeo("1228911101"), featured: true },
@@ -63,6 +71,7 @@ export const defaultContent: SiteContent = {
     { id: "v9", level: "profissional", category: "Motion Design", videoUrl: vimeo("1230378323") },
     { id: "v10", level: "profissional", category: "Motion Design", videoUrl: vimeo("1242502512") },
     ...nozyxVideos,
+    ...videosV6,
   ],
   plans: [
     {

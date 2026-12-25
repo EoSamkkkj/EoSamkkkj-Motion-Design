@@ -186,6 +186,35 @@ export default function Motivo({ tipo, cor }: { tipo: Tipo; cor: string }) {
         ))}
       </motion.g>
     ),
+    linha: (
+      <motion.path
+        d="M-60 330 C60 330 40 210 130 190 S330 250 330 150 S180 70 260 30 S420 60 470 -10"
+        {...line}
+        strokeWidth={18}
+        initial={{ pathLength: 0, pathOffset: 0 }}
+        animate={{ pathLength: [0, 1, 1, 0], pathOffset: [0, 0, 0, 1] }}
+        transition={{ duration: 5.5, repeat: Infinity, times: [0, 0.4, 0.6, 1], ease: "easeInOut" }}
+      />
+    ),
+    estrela: (
+      <>
+        {[
+          [36, 70, 1],
+          [366, 40, 0.6],
+          [372, 300, 1.15],
+          [22, 316, 0.55],
+        ].map(([x, y, k], i) => (
+          <g key={i} transform={`translate(${x} ${y}) scale(${k})`}>
+            <motion.path
+              d="M0 -62 Q7 -7 62 0 Q7 7 0 62 Q-7 7 -62 0 Q-7 -7 0 -62 Z"
+              fill={cor}
+              animate={{ scale: [1, 0.35, 1], rotate: [0, 45, 90] }}
+              transition={{ duration: 3.2 + i * 0.5, repeat: Infinity, ease: "easeInOut", delay: i * 0.4 }}
+            />
+          </g>
+        ))}
+      </>
+    ),
     mira: (
       <motion.g
         animate={{ rotate: [0, 90, 90, 180, 180] }}

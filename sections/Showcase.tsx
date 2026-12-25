@@ -57,7 +57,7 @@ export default function Showcase({ id, titulo, texto, projetos, lado = "sam" }: 
     level: "",
     category: v.nome,
     videoUrl: v.url,
-    meta: { title: `${p.cliente}: ${v.nome}`, ratio: 9 / 16 },
+    meta: { title: `${p.cliente}: ${v.nome}`, ratio: v.largo ? 16 / 9 : 9 / 16 },
   }));
 
   return (
@@ -300,22 +300,25 @@ function Palco({
 }) {
   const varios = p.videos.length > 1;
   const telas = varios
-    ? p.videos.map((v) => ({ nome: v.nome, capa: v.capa, loop: v.loop }))
+    ? p.videos.map((v) => ({ nome: v.nome, capa: v.capa, loop: v.loop, largo: v.largo }))
     : [
-        { nome: p.videos[0].nome, capa: p.videos[0].capa, loop: p.videos[0].loop },
-        ...(p.cenas ?? []).map((c) => ({ nome: "", capa: c, loop: undefined })),
+        { nome: p.videos[0].nome, capa: p.videos[0].capa, loop: p.videos[0].loop, largo: p.videos[0].largo },
+        ...(p.cenas ?? []).map((c) => ({ nome: "", capa: c, loop: undefined, largo: false })),
       ];
 
   return (
     <div className={cn("relative mx-auto flex h-[27rem] w-full items-center justify-center sm:h-[34rem] lg:h-[clamp(28rem,calc(100svh-17rem),46rem)]", className)}>
       <Motivo tipo={p.motivo} cor={p.cor.destaque} />
       {telas.map((t, i) => {
-        const pos = lugar[(i - front + telas.length) % telas.length] ?? lugar[2];
         const naFrente = i === front;
+        const base = lugar[(i - front + telas.length) % telas.length] ?? lugar[2];
+        // atrás de um vídeo deitado, as telas em pé abrem mais para continuar à vista
+        const pos = !naFrente && telas[front]?.largo ? { ...base, x: base.x.startsWith("-") ? "-80%" : "80%" } : base;
+        const deitado = naFrente && t.largo;
         return (
           <motion.div
             key={t.capa ?? i}
-            className="absolute aspect-[9/16] h-[92%] sm:h-[94%]"
+            className={cn("absolute", deitado ? "aspect-video w-full sm:w-[76%]" : "aspect-[9/16] h-[92%] sm:h-[94%]")}
             initial={{ y: 160, x: 0, rotate: 0, scale: 0.7 }}
             animate={{ y: 0, ...pos }}
             transition={{ type: "spring", stiffness: 170, damping: 14, delay: 0.06 * i }}

@@ -3,7 +3,7 @@
 
 export type Motivo =
   | "sol" | "checks" | "janela" | "arcos" | "presente" | "raio" | "grafico"
-  | "pino" | "gigas" | "infinito" | "orbita" | "podio" | "olho" | "mira";
+  | "pino" | "gigas" | "infinito" | "orbita" | "podio" | "olho" | "mira" | "linha" | "estrela";
 
 export interface ProjetoVideo {
   nome: string;
@@ -11,6 +11,8 @@ export interface ProjetoVideo {
   /** trecho mudo em public/loops */
   loop?: string;
   capa?: string;
+  /** vídeo deitado (16:9) */
+  largo?: boolean;
 }
 
 export interface Projeto {
@@ -66,6 +68,24 @@ export const projetos: Projeto[] = [
       vimeo("1228914134", "Reload", "reload"),
       vimeo("1228911101", "Reload 2", "reload-2"),
     ],
+  },
+  {
+    id: "anm",
+    cliente: "Advanced Neo Music",
+    ramo: "Gravadora inspirada no K-pop",
+    dono: "sam",
+    cor: { fundo: "#08070F", texto: "#FFFFFF", destaque: "#B9A2FF", sobreDestaque: "#0B0716" },
+    paleta: ["#1B1430", "#8B5CF6", "#7FDDE6", "#EDEDF5"],
+    motivo: "estrela",
+    texto:
+      "Uma gravadora do Amapá que sonha grande. O vídeo não tem narração: quem conta a história é a imagem, a música e pouca palavra na tela.",
+    detalhes: [
+      ["Cor de metal líquido", "O cromado com reflexo roxo e azul saiu da própria logo e pinta o vídeo todo."],
+      ["Uma cena vira a outra", "A luz do palco vira um ponto no globo, atravessa o mundo e abre a logo."],
+      ["Objetos em 3D", "Logo, microfone e pedestal foram modelados e iluminados só para esse vídeo."],
+    ],
+    videos: [site("anm", "Beyond the Future", "anm")],
+    cenas: cenas("anm"),
   },
   {
     id: "rine",
@@ -177,6 +197,27 @@ export const projetos: Projeto[] = [
   },
 
   // ---------------- Nozyx ----------------
+  {
+    id: "epto",
+    cliente: "EPTO",
+    ramo: "Aplicativo automotivo",
+    dono: "nozyx",
+    cor: { fundo: "#15008D", texto: "#FFFFFF", destaque: "#FFFFFF", sobreDestaque: "#15008D" },
+    paleta: ["#0A0047", "#15008D", "#F2A541", "#FFFFFF"],
+    motivo: "linha",
+    texto:
+      "Reboque, mecânico, oficina e peças no mesmo aplicativo. Aqui o caminho foi o realismo: cenas com cara de filme, sem precisar montar uma gravação.",
+    detalhes: [
+      ["Uma pessoa, não uma lista", "O carro do Carlos para na estrada às onze da noite, e o aplicativo resolve cada etapa."],
+      ["A linha que costura tudo", "Um traço 3D passa pelo guincho, pelo motor e pela loja até desenhar a logo."],
+      ["Em pé e deitado", "Versões verticais para Reels e uma em 16:9 para YouTube e anúncio."],
+    ],
+    videos: [
+      site("epto-carlos", "História do Carlos", "epto-carlos"),
+      site("epto-linha", "Num só lugar", "epto-linha"),
+      { ...site("epto-linha-3d", "A linha", "epto-linha-3d"), largo: true },
+    ],
+  },
   {
     id: "syprus",
     cliente: "Syprus",

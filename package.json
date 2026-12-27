@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/analytics": "^1.6.1",
     "@vercel/blob": "^1.1.1",
     "hls.js": "1.5.20",
     "lucide-react": "0.469.0",

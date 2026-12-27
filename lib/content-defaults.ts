@@ -35,6 +35,25 @@ export const videosV6: PortfolioVideo[] = [
   { id: "nz-epto-linha-3d", level: "nozyx", category: "Aplicativo automotivo", videoUrl: "/v/epto-linha-3d/index.m3u8", duration: "0:30" },
 ];
 
+/** Entraram em 27/12/2026 (versão 7 do conteúdo). */
+export const faqV7: FaqItem[] = [
+  {
+    question: "Em quanto tempo fica pronto?",
+    answer:
+      "Os vídeos mais simples costumam sair em até 3 dias. Os exclusivos dependem do tamanho e do estilo. A data é combinada antes de começar.",
+  },
+  {
+    question: "Posso pedir alterações?",
+    answer:
+      "Pode. Você aprova o roteiro e o visual antes da animação, e o orçamento já diz quantas rodadas de ajuste estão inclusas. Se precisar de mais, a gente combina à parte.",
+  },
+  {
+    question: "Como funciona o pagamento?",
+    answer:
+      "Por Pix. Dá para pagar o valor cheio ou dividir em metade para começar e metade na finalização. Fica tudo combinado no orçamento.",
+  },
+];
+
 export const siteFaq: FaqItem[] = [
   {
     question: "Quanto custa um vídeo?",
@@ -54,10 +73,11 @@ export const siteFaq: FaqItem[] = [
     question: "Vocês também fazem artes?",
     answer: "Sim. Posts e carrosséis para redes sociais, com a cara da sua marca.",
   },
+  ...faqV7,
 ];
 
 export const defaultContent: SiteContent = {
-  version: 6,
+  version: 7,
   levels: siteLevels,
   videos: [
     { id: "v1", level: "profissional", category: "Motion Design", videoUrl: vimeo("1228911101"), featured: true },

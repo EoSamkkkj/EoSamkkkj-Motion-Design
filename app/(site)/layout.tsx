@@ -1,5 +1,6 @@
 import SiteNav from "@/components/SiteNav";
 import Footer from "@/components/Footer";
+import Medicao from "@/components/Medicao";
 import MotionProvider from "@/components/MotionProvider";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <SiteNav />
       <main id="conteudo" className="relative">{children}</main>
       <Footer />
+      <Medicao />
     </MotionProvider>
   );
 }

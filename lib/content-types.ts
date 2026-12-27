@@ -59,7 +59,7 @@ export interface FaqItem {
 }
 
 export interface SiteContent {
-  version: 6;
+  version: 7;
   levels: PortfolioLevel[];
   videos: PortfolioVideo[];
   plans: PricePlan[];

@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "pt_BR",
     type: "website",
-    images: [{ url: "/logo/logo.png", width: 962, height: 962, alt: siteConfig.name }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "eosam.motion: cenas de vídeos feitos pelo Sam" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/logo/logo.png"],
+    images: ["/og.jpg"],
   },
   icons: {
     icon: "/logo/logo.png",

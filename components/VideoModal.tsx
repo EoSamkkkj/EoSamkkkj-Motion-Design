@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { parseVideo, videoPlayerEmbed } from "@/lib/video";
+import { medir } from "@/lib/medicao";
 import type { PortfolioVideo } from "@/lib/content-types";
 import HlsVideo from "./HlsVideo";
 
@@ -33,6 +34,11 @@ export default function VideoModal({
   onClose,
   footer,
 }: VideoModalProps) {
+  const videoId = video?.id;
+  useEffect(() => {
+    if (videoId) medir(`video/${videoId}`);
+  }, [videoId]);
+
   useEffect(() => {
     if (!video) return;
     document.body.style.overflow = "hidden";

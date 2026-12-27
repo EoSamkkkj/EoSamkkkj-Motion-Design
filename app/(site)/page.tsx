@@ -5,6 +5,7 @@ import ProcessoSection from "@/sections/ProcessoSection";
 import NozyxIntro from "@/sections/NozyxIntro";
 import NozyxSobre from "@/sections/NozyxSobre";
 import ArtesSection from "@/sections/ArtesSection";
+import DepoimentosSection from "@/sections/DepoimentosSection";
 import EscolhaSection from "@/sections/EscolhaSection";
 import { getContent } from "@/lib/content";
 import { montarProjetos } from "@/lib/projetos";
@@ -36,6 +37,7 @@ export default async function OnePagePage() {
         projetos={montarProjetos(videos, "nozyx")}
       />
       <ArtesSection />
+      <DepoimentosSection />
       <EscolhaSection faq={content.faq} />
     </>
   );

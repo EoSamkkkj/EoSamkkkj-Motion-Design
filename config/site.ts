@@ -22,7 +22,7 @@ export const siteConfig = {
   social: {
     instagram: "https://www.instagram.com/eosam.motion/",
     tiktok: "https://www.tiktok.com/@eosam.motion",
-    youtube: "https://www.youtube.com/@Eosamkkkj",
+    youtube: "https://www.youtube.com/@eosam.motion",
   },
 };
 

@@ -184,3 +184,36 @@ body {
 .pedido-verde .field {
   background-color: #007a3e;
 }
+
+/* entrada do texto da abertura */
+.sobe {
+  animation: sobe 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+
+/* Internet ruim: se o JavaScript não chegar em 1,5 s, o que ele ia animar aparece sozinho. */
+html:not([data-vivo]) main [style*="opacity:0"]:not([style*="height:0"]),
+html:not([data-vivo]) main [style*="translateY(125%)"],
+html:not([data-vivo]) main [style*="translateY(-190%)"],
+html:not([data-vivo]) main [style*="scale(0)"] {
+  animation: revela 0.5s ease-out 1.5s forwards;
+}
+
+@keyframes revela {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobe {
+    animation: none;
+  }
+}
